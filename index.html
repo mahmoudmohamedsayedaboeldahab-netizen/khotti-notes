@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ملاحظات</title>
+<style>
+:root{
+  --bg:#0b0e17; --bg-rgb:11,14,23; --bg2:#0e121e; --card:#151a28; --card2:#1b2233;
+  --line:#26304a; --line2:#1e2739; --inset:#0e1420;
+  --txt:#e9eef6; --soft:#c9d2ea; --dim:#94a1b8; --dim2:#66748c;
+  --acc:#7d8bff; --acc-rgb:125,139,255; --acc-bright:#97a3ff; --acc-deep:#5a67d8; --acc-deeper:#4954b8;
+  --acc-soft:#b3bcff; --acc-tint:#c6ccff; --on-acc:#080b22;
+  --blue:#e9a15b; --blue-rgb:233,161,91; --blue-soft:#ffd3a6;
+  --gold:#f5c451; --gold-rgb:245,196,81; --gold-soft:#f6e3b4;
+  --violet:#b18cff; --violet-rgb:177,140,255; --violet-soft:#d3c4ff;
+  --ok:#34d399; --ok-rgb:52,211,153; --ok-tint:#8ff0cd;
+  --bad:#ff6b6b; --bad-rgb:255,107,107; --bad-soft:#ffb3b3;
+  --r:20px; --sh:0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt); font-size:16px; line-height:1.7;
+  font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",system-ui,sans-serif;
+  overscroll-behavior-y:none; min-height:100vh;
+  background-image:radial-gradient(900px 500px at 90% -10%, rgba(var(--acc-rgb),.13), transparent 60%),
+                   radial-gradient(700px 420px at 0% 0%, rgba(var(--blue-rgb),.10), transparent 60%);
+  background-repeat:no-repeat;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input{font-family:inherit;font-size:16px;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;width:100%}
+input:focus{outline:none;border-color:var(--acc2)}
+.hide{display:none!important}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.card+.card{margin-top:12px}
+h2{font-size:17px;margin:0 0 2px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 8px}
+.muted{color:var(--dim);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 16px;font-weight:600;font-size:15px;transition:transform .12s ease,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,var(--acc-bright),var(--acc-deep));color:var(--on-acc);border-color:var(--acc-bright);box-shadow:0 6px 18px rgba(var(--acc-rgb),.25)}
+.btn.ghost{background:transparent}
+.btn.full{display:flex;width:100%}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:11px}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+/* ============ lock ============ */
+#lock{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;
+  background:radial-gradient(600px 400px at 50% 0%,rgba(var(--acc-rgb),.10),transparent 65%),var(--bg)}
+#lock.on{animation:lockIn .26s ease}
+@keyframes lockIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.lock-ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);margin-bottom:4px}
+.lock-ico svg{width:26px;height:26px;stroke:var(--acc)}
+.lock-t{font-size:19px;font-weight:700;letter-spacing:.3px}
+.lock-s{color:var(--dim);font-size:13.5px;min-height:26px;text-align:center;max-width:290px}
+.lock-s b{color:var(--gold);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:11px;margin:4px 0 2px;direction:ltr}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line2);transition:all .16s}
+.dot.on{background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px rgba(var(--acc-rgb),.6);transform:scale(1.06)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(300px,80vw);margin-top:6px;direction:ltr}
+.pad button{background:var(--card);border:1px solid var(--line);border-radius:16px;height:56px;font-size:21px;font-weight:600;transition:transform .1s,background .15s}
+.pad button:active{background:var(--card2);transform:scale(.96)}
+.pad .alt{font-size:13.5px;color:var(--dim);font-weight:500}
+.pad.dim{opacity:.38;pointer-events:none}
+.shake{animation:sh .32s}
+@keyframes sh{20%{transform:translateX(7px)}50%{transform:translateX(-7px)}80%{transform:translateX(4px)}}
+.lock-foot{font-size:11.5px;color:var(--dim2);margin-top:10px;text-align:center;max-width:280px;line-height:1.6}
+.lock-pane{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:330px}
+.pick-list{display:flex;flex-direction:column;gap:9px;width:100%;margin:6px 0 2px}
+.pick-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:right;transition:transform .12s,border-color .2s}
+.pick-item:active{transform:scale(.98);border-color:var(--acc-deep)}
+.pick-av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);color:var(--acc-tint);flex:0 0 auto}
+.pick-nm{flex:1;font-weight:700;font-size:15px}
+.pick-lk{color:var(--dim2);font-size:12px}
+.pick-add{width:100%;padding:12px;border-radius:16px;border:1px dashed var(--line);color:var(--acc-tint);font-weight:600;font-size:14px;background:rgba(var(--acc-rgb),.06)}
+.pick-back{margin-top:4px;font-size:13px;color:var(--dim);padding:8px 12px;border-radius:10px}
+#paneNew input{width:100%;text-align:center}
+.who{font-size:11px;color:var(--dim2);font-weight:500;margin-right:8px}
+nav button{font-size:8.8px;padding:6px 0}
+nav button svg{width:19px;height:19px}
+.bio-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--acc-tint);background:rgba(var(--acc-rgb),.12);border:1px solid rgba(var(--acc-rgb),.35);margin:2px 0 4px}
+.bio-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.stat-row:last-child{border-bottom:0}
+.stat-row b{font-variant-numeric:tabular-nums;color:var(--acc-tint);font-weight:700}
+.bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bg{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 7px;text-align:center}
+.bg.on{background:rgba(var(--acc-rgb),.12);border-color:rgba(var(--acc-rgb),.38)}
+.bg i{display:block;font-style:normal;line-height:1;color:var(--acc-tint);margin-bottom:4px}
+.bg i svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:0 auto}
+.bg.lock i{color:var(--dim2)}
+.bg b{display:block;font-size:11.5px;margin-top:2px}
+.bg span{display:block;font-size:9.5px;color:var(--dim2);line-height:1.45;margin-top:2px}
+.bg.lock{opacity:.45}
+.board-row{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line2);font-size:13.5px}
+.board-row:last-child{border-bottom:0}
+.board-row.me{background:rgba(var(--acc-rgb),.09);border-radius:12px;padding:9px 8px;border-bottom:0}
+.board-rk{width:20px;text-align:center;font-weight:800;color:var(--dim2)}
+.board-nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-n{font-variant-numeric:tabular-nums;color:var(--dim);min-width:30px;text-align:center;font-size:12.5px}
+.board-hd{display:flex;gap:9px;font-size:10.5px;color:var(--dim2);padding:0 2px 6px}
+
+/* ============ shell ============ */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;
+  background:linear-gradient(180deg,rgba(var(--bg-rgb),.96),rgba(var(--bg-rgb),.72));backdrop-filter:blur(10px)}
+.brand{font-size:17px;font-weight:700;letter-spacing:.4px}
+.brand span{color:var(--acc)}
+.topbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);transition:transform .12s}
+.topbtn:active{transform:scale(.94)}
+main{padding:2px 16px 112px;max-width:560px;margin:0 auto}
+.view{will-change:transform,opacity}
+.view.anim-r{animation:inR .3s cubic-bezier(.22,.9,.28,1)}
+.view.anim-l{animation:inL .3s cubic-bezier(.22,.9,.28,1)}
+@keyframes inR{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ hero ============ */
+.hero{position:relative;border-radius:26px;padding:22px 18px 18px;text-align:center;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),0) 62%),linear-gradient(180deg,var(--card),var(--inset));
+  border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.hero:before{content:"";position:absolute;inset:-40% 30% 55%;background:radial-gradient(closest-side,rgba(var(--acc-rgb),.35),transparent);filter:blur(6px);animation:glow 7s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.hero-l{font-size:13px;color:var(--acc-tint);letter-spacing:.6px;font-weight:600}
+.hero-n{font-size:66px;font-weight:800;line-height:1.05;letter-spacing:-1px;margin:2px 0 0;position:relative;
+  background:linear-gradient(180deg,#fff,var(--acc-tint));-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;transition:transform .3s}
+.hero-n.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.06)}100%{transform:none}}
+.hero-u{font-size:14px;color:var(--dim);margin-top:-2px}
+.hero-m{font-size:14.5px;color:var(--soft);margin-top:10px;min-height:24px}
+.wk{display:flex;justify-content:center;gap:7px;margin-top:14px;direction:ltr}
+.wk i{width:26px;height:6px;border-radius:99px;background:var(--line2);display:block;transition:background .5s}
+.wk i.on{background:linear-gradient(90deg,var(--acc),var(--acc-soft))}
+.wk i.today{box-shadow:0 0 0 2px rgba(var(--acc-rgb),.25)}
+.hero-g{margin-top:14px;font-size:12px;color:var(--acc-tint);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-g .b{height:6px;border-radius:99px;background:var(--inset);border:1px solid var(--line);overflow:hidden;margin-top:7px;width:100%}
+.hero-g .b i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc-deep),var(--acc-soft));transition:width .9s cubic-bezier(.22,.9,.28,1)}
+.hero-eye{position:absolute;top:12px;left:12px;font-size:11.5px;color:var(--acc-tint);background:rgba(var(--acc-rgb),.12);border:1px solid rgba(var(--acc-rgb),.25);padding:4px 10px;border-radius:99px}
+.hero-veil{font-size:40px;letter-spacing:6px;color:var(--dim2)}
+
+/* rotating encouragement */
+.cheer{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:14px;color:var(--soft);line-height:1.75;
+  background:linear-gradient(180deg,rgba(var(--blue-rgb),.09),rgba(var(--blue-rgb),.03));border:1px solid rgba(var(--blue-rgb),.18);
+  display:flex;gap:10px;align-items:flex-start;min-height:64px}
+.cheer svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:1.8;flex:0 0 auto;margin-top:3px}
+.cheer span{transition:opacity .35s,transform .35s}
+.cheer span.out{opacity:0;transform:translateY(-4px)}
+
+/* misc grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tile{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;transition:transform .12s,border-color .2s}
+.tile:active{transform:scale(.975);border-color:var(--line2)}
+.tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line)}
+.tile .ic svg{width:19px;height:19px;stroke:var(--acc)}
+.tile .t{font-weight:600;font-size:14.5px}
+.tile .s{font-size:12px;color:var(--dim2);line-height:1.5}
+.tile .t,.tile .s{width:100%}
+.row2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:23px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--dim2)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.ch .h{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.ch .h svg{width:17px;height:17px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.badge{font-size:11.5px;color:var(--acc-tint);background:rgba(var(--acc-rgb),.12);border:1px solid rgba(var(--acc-rgb),.25);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.sep{height:1px;background:var(--line);margin:12px 0}
+
+/* calendar */
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h .m{font-weight:700;font-size:14.5px}
+.cal-h button{width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--dim)}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;direction:rtl}
+.cal-w span{text-align:center;font-size:11px;color:var(--dim2);padding-bottom:2px}
+.cal-g b{aspect-ratio:1;display:grid;place-items:center;font-size:12px;font-weight:600;border-radius:10px;color:var(--dim2);background:var(--inset);border:1px solid transparent}
+.cal-g b.clean{background:rgba(var(--ok-rgb),.18);color:var(--ok-tint);border-color:rgba(var(--ok-rgb),.3)}
+.cal-g b.today{outline:2px solid rgba(var(--acc-rgb),.55);outline-offset:-1px}
+.cal-g b.bad{background:rgba(var(--bad-rgb),.18);color:var(--bad-soft);border-color:rgba(var(--bad-rgb),.32)}
+.cal-g b.blank{background:none}
+.legend{display:flex;gap:14px;margin-top:11px;font-size:11.5px;color:var(--dim2);flex-wrap:wrap}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-left:5px;vertical-align:middle}
+.legend .g{background:rgba(var(--ok-rgb),.6)} .legend .r{background:rgba(var(--bad-rgb),.5)} .legend .n{background:var(--card)}
+.danger{display:block;width:100%;margin:12px 0;padding:14px;border-radius:16px;font-weight:600;font-size:15px;
+  color:var(--bad-soft);background:rgba(var(--bad-rgb),.08);border:1px solid rgba(var(--bad-rgb),.25);transition:background .2s}
+.danger:active{background:rgba(var(--bad-rgb),.16)}
+
+/* tools */
+.breathe{display:grid;place-items:center;padding:8px 0 2px}
+.orb{width:168px;height:168px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 50% 40%,rgba(var(--acc-rgb),.35),rgba(var(--acc-rgb),.06) 70%);
+  border:1px solid rgba(var(--acc-rgb),.35);transition:transform 4s linear,box-shadow 4s linear}
+.orb.idle{animation:pulse 4.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 16px rgba(var(--acc-rgb),.14)}50%{transform:scale(1.045);box-shadow:0 0 34px rgba(var(--acc-rgb),.3)}}
+.orb.in{transform:scale(1.12);box-shadow:0 0 44px rgba(var(--acc-rgb),.35);animation:none}
+.orb.out{transform:scale(.86);box-shadow:0 0 10px rgba(var(--acc-rgb),.12);animation:none}
+.orb b{font-size:15px;font-weight:700;color:var(--acc-tint)}
+.orb span{font-size:26px;font-weight:800;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:8px 13px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:13.5px;color:var(--dim);transition:all .2s}
+.chip.on{background:rgba(var(--acc-rgb),.15);border-color:rgba(var(--acc-rgb),.4);color:var(--acc-tint);font-weight:600}
+.tnum{font-size:44px;font-weight:800;text-align:center;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--inset);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc-soft));transition:width .35s ease}
+.step{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line2)}
+.step:last-child{border-bottom:0}
+.step .n{width:26px;height:26px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(var(--blue-rgb),.15);color:var(--blue-soft);border:1px solid rgba(var(--blue-rgb),.3)}
+.step .x{font-size:14px;color:var(--soft)}
+.alt{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14.5px}
+.alt:last-child{border-bottom:0}
+.alt .dot{width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--acc),var(--acc-deep));flex:0 0 auto;margin:0 8px 0 4px}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:10px;overflow:hidden}
+.acc>button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:14px;font-weight:600;font-size:14.5px;text-align:right;gap:8px}
+.acc>button .ar{color:var(--dim2);transition:transform .25s}
+.acc.open>button .ar{transform:rotate(-90deg)}
+.acc .body{display:none;padding:0 14px 14px;font-size:14px;color:var(--soft)}
+.acc.open .body{display:block;animation:in .24s}
+
+/* dua */
+.dua-hero{position:relative;border-radius:24px;padding:20px 18px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,rgba(var(--violet-rgb),.20),rgba(var(--violet-rgb),0) 65%),linear-gradient(180deg,var(--card),var(--bg2));
+  border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.dh-l{font-size:12px;color:var(--violet-soft);letter-spacing:.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.dh-t{font-size:17px;line-height:2.05;margin:10px 0 8px;color:var(--txt);font-weight:600}
+.dh-m{font-size:13.5px;color:var(--dim);line-height:1.8}
+.dh-s{font-size:11.5px;color:var(--dim2);margin-top:8px}
+.dh-b{display:flex;gap:8px;margin-top:14px}
+.dua-item{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:10px}
+.dua-item .t{font-size:16px;line-height:2;color:var(--txt);font-weight:600}
+.dua-item .m{font-size:13px;color:var(--dim);margin-top:8px;line-height:1.8}
+.dua-item .s{font-size:11px;color:var(--dim2);margin-top:8px;display:inline-block;background:var(--inset);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
+.note{background:linear-gradient(180deg,rgba(var(--violet-rgb),.10),rgba(var(--violet-rgb),.02));border-color:rgba(var(--violet-rgb),.26)}
+.note .ch .h svg{stroke:var(--violet)}
+.note p{font-size:14px;color:var(--soft);line-height:1.9}
+
+/* now card */
+.now{background:linear-gradient(180deg,rgba(var(--gold-rgb),.10),rgba(var(--gold-rgb),.02));border-color:rgba(var(--gold-rgb),.24)}
+.now .ch .h svg{stroke:var(--gold)}
+.now .nw{font-size:15px;color:var(--gold-soft);line-height:1.85}
+
+/* games */
+.g-wrap{display:grid;place-items:center;padding:6px 0}
+.g-btn{width:100%;min-height:170px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);font-size:15px;color:var(--dim);text-align:center;padding:16px;transition:background .2s,transform .1s}
+.g-btn:active{transform:scale(.99)}
+.g-btn.go{background:radial-gradient(circle at 50% 45%,var(--acc),var(--acc-deeper));border-color:var(--acc);color:var(--on-acc);font-size:22px;font-weight:800}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.mem button{aspect-ratio:1;border-radius:13px;font-size:22px;background:linear-gradient(180deg,var(--card2),var(--bg2));border:1px solid var(--line);display:grid;place-items:center;transition:transform .15s,background .2s}
+.mem button.up{background:linear-gradient(180deg,var(--acc-deep),var(--acc-deeper));border-color:rgba(var(--acc-rgb),.4)}
+.mem button.done{background:var(--bg2);border-color:var(--line);opacity:.55}
+.mem button:active{transform:scale(.95)}
+.mem button:empty:before{content:'•';color:var(--line2);font-size:30px;line-height:1}
+.sch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
+.sch button{aspect-ratio:1;border-radius:14px;font-size:20px;font-weight:700;background:linear-gradient(180deg,var(--card2),var(--bg2));border:1px solid var(--line)}
+.sch button.hit{background:rgba(var(--acc-rgb),.16);border-color:rgba(var(--acc-rgb),.35);color:var(--acc-tint)}
+.gstat{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);margin-top:12px;gap:8px}
+
+/* study */
+.log-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.log-row:last-child{border-bottom:0}
+.log-row .d{color:var(--dim2);font-size:12px}
+.del{width:28px;height:28px;border-radius:9px;background:rgba(var(--bad-rgb),.1);border:1px solid rgba(var(--bad-rgb),.22);color:var(--bad-soft);font-size:15px;display:grid;place-items:center}
+.empty{text-align:center;color:var(--dim2);font-size:13.5px;padding:18px 6px;line-height:1.8}
+.empty svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;display:block;margin:0 auto 8px}
+
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(8,1fr);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(var(--bg-rgb),.93);backdrop-filter:blur(14px);border-top:1px solid var(--card)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;color:var(--dim2);font-size:9.8px;font-weight:600;border-radius:12px;transition:color .2s}
+nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--acc)}
+nav button.on svg{filter:drop-shadow(0 0 8px rgba(var(--acc-rgb),.45))}
+
+/* sheet + settings */
+.sheet-ov{position:fixed;inset:0;z-index:80;background:rgba(6,9,13,.7);backdrop-filter:blur(4px);display:flex;align-items:flex-end;animation:in .2s}
+.sheet{width:100%;max-height:88vh;overflow:auto;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+  border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .26s cubic-bezier(.22,.9,.28,1)}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+.sheet h2{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.srow:last-child{border-bottom:0}
+.srow .lb{font-size:14.5px}
+.srow .sb{font-size:11.5px;color:var(--dim2);margin-top:2px}
+.sw{width:50px;height:29px;border-radius:99px;background:var(--line);border:1px solid var(--line2);position:relative;flex:0 0 auto;transition:background .22s}
+.sw i{position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:var(--dim);transition:all .22s}
+.sw.on{background:rgba(var(--acc-rgb),.35);border-color:rgba(var(--acc-rgb),.5)}
+.sw.on i{right:24px;background:var(--acc-tint)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font-size:12px;padding:6px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
+.seg button.on{background:rgba(var(--acc-rgb),.15);border-color:rgba(var(--acc-rgb),.4);color:var(--acc-tint);font-weight:600}
+
+/* toast + confetti */
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,14px);background:var(--card2);border:1px solid var(--line2);color:var(--soft);
+  padding:10px 16px;border-radius:14px;font-size:13.5px;opacity:0;pointer-events:none;transition:all .25s;z-index:90;max-width:86vw;text-align:center;box-shadow:var(--sh)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#cfLayer{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.cf{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;will-change:transform;animation:fall linear forwards}
+@keyframes fall{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:1}
+  100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:.9}
+}
+/* ===== dua sections ===== */
+.dua-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-top:12px;scrollbar-width:none}
+.dua-tabs::-webkit-scrollbar{display:none}
+.dua-tabs .chip{flex:0 0 auto;white-space:nowrap}
+.dua-sec-h{display:flex;align-items:center;gap:8px;margin:16px 2px 4px;font-size:13px;color:var(--dim);font-weight:700}
+.dua-sec-h:before{content:'';width:5px;height:15px;border-radius:3px;background:linear-gradient(180deg,var(--violet),var(--blue))}
+
+/* ===== coach ===== */
+.coach-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.coach-av{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);flex:0 0 auto}
+.coach-av svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.coach-tt{font-weight:700;font-size:15px}
+.coach-sub{font-size:11.5px;color:var(--dim2)}
+.mode{display:flex;gap:6px;margin:2px 0 9px}
+.mode button{flex:1;padding:9px 8px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;color:var(--dim);transition:all .2s}
+.mode button.on{background:rgba(var(--acc-rgb),.15);border-color:rgba(var(--acc-rgb),.4);color:var(--acc-tint);font-weight:700}
+.mode-note{font-size:11.5px;color:var(--dim2);margin:0 0 10px;line-height:1.75}
+.chat{display:flex;flex-direction:column;gap:9px;padding:4px 0 2px;min-height:170px;max-height:56vh;overflow-y:auto;scroll-behavior:smooth}
+.bub{max-width:87%;padding:10px 13px;border-radius:16px;font-size:14.3px;line-height:1.85;animation:bubIn .22s ease;white-space:pre-wrap;overflow-wrap:anywhere}
+@keyframes bubIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bub.c{align-self:flex-start;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-top-right-radius:6px;color:var(--soft)}
+.bub.u{align-self:flex-end;background:linear-gradient(180deg,var(--acc-deep),var(--acc-deeper));border:1px solid var(--acc-bright);border-top-left-radius:6px;color:var(--on-acc);font-weight:500}
+.bub.sys{align-self:center;background:transparent;border:1px dashed var(--line2);color:var(--dim2);font-size:11.5px;max-width:100%;text-align:center;padding:7px 10px}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;border-top-right-radius:6px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:td 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.qchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.qchips button{padding:8px 12px;border-radius:99px;background:rgba(var(--blue-rgb),.1);border:1px solid rgba(var(--blue-rgb),.28);color:var(--blue-soft);font-size:13px;transition:all .18s}
+.qchips button:active{transform:scale(.97)}
+.qchips button.act{background:rgba(var(--acc-rgb),.14);border-color:rgba(var(--acc-rgb),.4);color:var(--acc-tint);font-weight:600}
+.chat-in{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
+.chat-in input{flex:1;border-radius:14px}
+.chat-in .snd{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--acc-bright),var(--acc-deep));color:var(--on-acc);border:1px solid var(--acc-bright);flex:0 0 auto}
+.chat-in .snd svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.moods{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px}
+.mood{flex:0 0 auto;text-align:center;min-width:46px;background:var(--inset);border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.mood b{display:block;font-size:15px;line-height:1.5}
+.mood span{font-size:10px;color:var(--dim2)}
+.card.coach-home{display:block;width:100%;text-align:right;margin-top:12px}
+.gen-stat{font-size:11.5px;color:var(--dim2);margin:-2px 0 10px;padding:6px 10px;border-radius:10px;background:rgba(var(--blue-rgb),.07);border:1px solid rgba(var(--blue-rgb),.16)}
+.gen-stat b{color:var(--blue-soft);font-variant-numeric:tabular-nums}
+.sw-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ملاحظات">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+(function(){
+  if (location.protocol.indexOf('http') !== 0) return;
+  var head = document.head;
+  function add(tag, attrs){ var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); head.appendChild(e); return e; }
+  add('link', {rel:'manifest', href:'manifest.webmanifest'});
+  add('link', {rel:'icon', type:'image/png', sizes:'192x192', href:'icon-192.png'});
+  add('link', {rel:'icon', type:'image/png', sizes:'32x32', href:'favicon-32.png'});
+  add('link', {rel:'apple-touch-icon', href:'icon-180.png'});
+})();
+</script>
+</head>
+<body>
+<!-- ================= LOCK ================= -->
+<div id="lock">
+  <div class="lock-pane" id="panePick">
+    <div class="lock-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="lock-t">ملاحظات</div>
+    <div class="pick-list" id="pickList"></div>
+    <div class="lock-foot">كل بروفايل ليه رقم سري وبياناته لوحده. مفيش استرجاع للرقم لو نسيته.</div>
+  </div>
+  <div class="lock-pane hide" id="panePin">
+    <div class="lock-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="lock-t" id="lockTitle">ملاحظات</div>
+    <div class="lock-s" id="lockSub">اكتب الرقم السري</div>
+    <div class="dots" id="lockDots"></div>
+    <button class="bio-btn hide" id="bioBtn"><svg viewBox="0 0 24 24"><path d="M12 4a7 7 0 0 1 7 7v2M12 8a3.5 3.5 0 0 1 3.5 3.5v3M5 11a7 7 0 0 1 2-4.9M7.5 15v1.5M12 15v3M16.5 17.5v.5"/></svg>افتح بالبصمة</button>
+    <div class="pad" id="lockPad"></div>
+    <div class="lock-foot" id="lockFoot"></div>
+    <button class="pick-back" id="pinBack">‹ رجوع</button>
+  </div>
+  <div class="lock-pane hide" id="paneNew">
+    <div class="lock-t" id="newTitle">إضافة شخص</div>
+    <div class="lock-s" id="newSub"></div>
+    <input id="npName" placeholder="الاسم" maxlength="18" autocomplete="off">
+    <input id="npPin" type="password" inputmode="numeric" maxlength="6" placeholder="٦ أرقام">
+    <input id="npPin2" type="password" inputmode="numeric" maxlength="6" placeholder="أعد الرقم">
+    <button class="btn pri full" id="npCreate">إنشاء</button>
+    <button class="pick-back" id="npBack">‹ رجوع</button>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hide">
+  <div class="top">
+    <div class="brand">ملاحظات<span>.</span><small class="who" id="whoName"></small></div>
+    <div style="display:flex;gap:8px">
+      <button class="topbtn" id="btnSet" title="الإعدادات"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
+      <button class="topbtn" id="btnLock" title="قفل"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button>
+    </div>
+  </div>
+
+  <main>
+    <!-- HOME -->
+    <section class="view" id="v-home">
+      <div class="hero">
+        <button class="hero-eye hide" id="hEye">إظهار</button>
+        <div class="hero-l">يوم من غيرها</div>
+        <div class="hero-n" id="hStreak">0</div>
+        <div class="hero-u" id="hUnit">يوم</div>
+        <div class="hero-m" id="hMsg"></div>
+        <div class="wk" id="hWeek"></div>
+        <div class="hero-g" id="hGoal"></div>
+      </div>
+      <div class="cheer"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><span id="hCheer"></span></div>
+      <button class="card coach-home" data-go="coach">
+        <div class="coach-head">
+          <div class="coach-av"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.6 8.6 0 0 1-3.9-.9L4 20.5l1.5-4.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg></div>
+          <div style="flex:1"><div class="coach-tt">المدرب</div><div class="coach-sub" id="coachHomeSub">عامل ايه النهاردة؟</div></div>
+          <span class="badge">اتكلم</span>
+        </div>
+        <div class="muted" id="coachHomeTxt" style="margin:0">قولي حاسس بإيه وأنا أكمّل معاك.</div>
+      </button>
+      <button class="card coach-home" data-go="progress" style="margin-top:12px">
+        <div class="coach-head">
+          <div class="coach-av"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></div>
+          <div style="flex:1"><div class="coach-tt" id="homeRank">ترتيبك</div><div class="coach-sub" id="homeNextBadge">—</div></div>
+          <span class="badge" id="homeBadges">٠</span>
+        </div>
+      </button>
+      <div class="card now" style="margin-top:12px">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>حاجة تعملها دلوقتي</div><button class="btn sm" id="nowShuffle">غيّر</button></div>
+        <div class="nw" id="nowTxt"></div>
+      </div>
+      <div class="grid2">
+        <button class="tile" data-go="tools" data-open="t-breath">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4-2.5-7-5.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 3.6-3 6.5-7 9z"/></svg></div>
+          <div class="t">تمرين تنفّس</div><div class="s">دقيقتين يهدّوا الجسم</div>
+        </button>
+        <button class="tile" data-go="tools" data-open="t-delay">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+          <div class="t">استنى ١٠ دقايق</div><div class="s">عدّاد يمرّر الرغبة</div>
+        </button>
+        <button class="tile" data-go="tools" data-open="t-surf">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2M3 9c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/></svg></div>
+          <div class="t">اركب الموجة</div><div class="s">خطوات لعبور الرغبة</div>
+        </button>
+        <button class="tile" data-go="duaa">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></div>
+          <div class="t">أدعية</div><div class="s">كلام تقوله في اللحظة</div>
+        </button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.9 5.3.6-3.9 3.7 1 5.3-4.6-2.6-4.6 2.6 1-5.3L4.5 8.5l5.3-.6z"/></svg>دعاء اليوم</div><button class="btn sm" data-go="duaa">كل الأدعية</button></div>
+        <div class="dh-t" id="hDuaT" style="font-size:15.5px;margin:0 0 6px"></div>
+        <div class="dh-m" id="hDuaM" style="font-size:13px"></div>
+        <div class="dh-s" id="hDuaS"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>فكرة اليوم</div><span class="badge" id="hBadge">نصيحة</span></div>
+        <p class="muted" id="hTip" style="margin:0"></p>
+      </div>
+      <div class="grid2">
+        <button class="tile" data-go="games"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 12h3M9.5 10.5v3M16 11h.01M18 13.5h.01"/></svg></div><div class="t">ألعاب</div><div class="s">تشغل دماغك ٣ دقايق</div></button>
+        <button class="tile" data-go="study"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7M8 11h7"/></svg></div><div class="t">مذاكرة</div><div class="s">بومودورو + سجل يومي</div></button>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <button class="tile" data-go="progress"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div class="t">تقدّمي</div><div class="s">السجل والتقويم</div></button>
+        <button class="tile" id="homeSet"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg></div><div class="t">الإعدادات</div><div class="s">القفل والخصوصية</div></button>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="view hide" id="v-progress">
+      <div class="row2">
+        <div class="stat"><b id="pStreak">0</b><span>يوم متواصل</span></div>
+        <div class="stat"><b id="pBest" style="color:var(--gold)">0</b><span>أفضل رقم</span></div>
+        <div class="stat"><b id="pBack" style="color:var(--blue)">0</b><span>مرة رجعت</span></div>
+      </div>
+      <div class="card">
+        <div class="cal-h"><button id="calPrev">›</button><div class="m" id="calTitle"></div><button id="calNext">‹</button></div>
+        <div class="cal-w"><span>س</span><span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span></div>
+        <div class="cal-g" id="calGrid"></div>
+        <div class="legend"><span><i class="g"></i>يوم نضيف</span><span><i class="r"></i>يوم رجعت</span><span><i class="n"></i>قبل البداية</span></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>إحصائياتي</div><span class="badge" id="stBadge">—</span></div>
+        <div id="statsGrid"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>ترتيب البروفايلات</div><span class="badge" id="boardCount"></span></div>
+        <div class="board-hd"><span class="board-rk">#</span><span class="board-nm">الاسم</span><span class="board-n">متواصل</span><span class="board-n">أفضل</span><span class="board-n">رجوع</span></div>
+        <div id="boardList"></div>
+        <p class="muted" style="margin:10px 0 0;font-size:11.5px">المقارنة بين البروفايلات اللي على التليفون ده بس.</p>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg>الشارات</div><span class="badge" id="badgeCount"></span></div>
+        <div class="bg-grid" id="badgeGrid"></div>
+      </div>
+      <button class="danger" id="btnReset">رجعت تاني؟ ابدأ العدّ من جديد</button>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>سجل المحاولات</div></div>
+        <div id="pHist"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="view hide" id="v-tools">
+      <div class="card" id="t-breath">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M12 21c-4-2.5-7-5.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 3.6-3 6.5-7 9z"/></svg>تمرين تنفّس</div><span class="badge" id="brCount">٠ دورة</span></div>
+        <div class="breathe"><div class="orb idle" id="brOrb"><div style="text-align:center"><b id="brPhase">جاهز</b><span id="brSec">—</span></div></div></div>
+        <p class="muted" style="text-align:center;margin:10px 0 0">٤ شهيق · ٤ احبس · ٤ زفير · ٤ احبس. دقيقتين كفاية.</p>
+        <button class="btn pri full" id="brBtn" style="margin-top:12px">ابدأ التمرين</button>
+      </div>
+
+      <div class="card" id="t-delay">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>استنى شوية</div><span class="badge" id="dlBadge">عدّاد</span></div>
+        <div class="tnum" id="dlTime">10:00</div>
+        <div class="bar" style="margin:10px 0 12px"><i id="dlBar"></i></div>
+        <div class="chips" id="dlChips"><button class="chip on" data-min="10">10 دقايق</button><button class="chip" data-min="5">5 دقايق</button><button class="chip" data-min="3">3 دقايق</button><button class="chip" data-min="1">دقيقة</button></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn pri" id="dlBtn" style="flex:1">ابدأ</button>
+          <button class="btn" id="dlReset">صفّر</button>
+        </div>
+        <p class="muted" style="margin:10px 0 0" id="dlMsg">الرغبة بتبدأ قوية وبتضعف لوحدها. لو استنيت، بتعدّي.</p>
+      </div>
+
+      <div class="card" id="t-surf">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M3 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2M3 9c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/></svg>اركب الموجة</div><span class="badge" id="sfBadge">١ / ٥</span></div>
+        <div id="sfBody" style="min-height:96px"></div>
+        <div class="bar" style="margin:10px 0 12px"><i id="sfBar" style="width:20%"></i></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="sfPrev" style="flex:1">السابق</button>
+          <button class="btn pri" id="sfNext" style="flex:1">التالي</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>بدائل جاهزة</div><span class="badge">اختار واحدة</span></div>
+        <div id="altList"></div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7"/></svg>اعرف أكتر</div></div>
+        <div id="accList"></div>
+        <p class="muted" style="margin:12px 0 0">الكلام هنا معلومات عامة ومش تشخيص طبي. لو الموضوع مأثر على حياتك بشكل كبير، استشير حد مختص.</p>
+      </div>
+    </section>
+
+    <!-- DUAA -->
+    <section class="view hide" id="v-duaa">
+      <div class="dua-hero">
+        <div class="dh-l"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#c9bdf7"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg>دعاء اليوم</div>
+        <div class="dh-t" id="dhTxt"></div>
+        <div class="dh-m" id="dhMean"></div>
+        <div class="dh-s" id="dhSrc"></div>
+        <div class="dh-b"><button class="btn sm" id="dhNext">دعاء تاني</button></div>
+      </div>
+      <div class="dua-tabs" id="duaTabs"></div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الأدعية</div><span class="badge" id="duaCount"></span></div>
+        <div id="duaList"></div>
+      </div>
+      <div class="card note">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/></svg>حاجة مهمة</div></div>
+        <p>اللي حاسس بيه مش عيب ومش مرض، ومش محتاج حد "يعالجك" منه. انت مش مشكلة محتاجة حل.</p>
+        <p>التطبيق ده عن حاجة واحدة: إنك تكون انت اللي بتختار، مش العادة هي اللي بتختار عنك. مش عن إنك تغيّر مين انت.</p>
+        <p style="margin:0">ولو حبيت تتكلم مع حد تثق فيه، ده مش ضعف.</p>
+      </div>
+      <p class="muted" style="margin:14px 4px 0;font-size:12px">الأدعية مكتوبة من القرآن والسنة، والمصدر تحت كل دعاء. لو سمعت دعاء مش متأكد منه، اسأل حد تثق في علمه.</p>
+    </section>
+
+    <!-- GAMES -->
+    <section class="view hide" id="v-games">
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>سرعة الرد</div><span class="badge" id="rtBest">أفضل —</span></div>
+        <div class="g-wrap"><button class="g-btn" id="rtBtn">اضغط للبدء، وبعدين دوس على الأخضر بأسرع ما يمكن</button></div>
+        <div class="gstat"><span id="rtMsg">لسه ما لعبتش</span><span id="rtNow">—</span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>لعبة الذاكرة</div><span class="badge" id="memInfo">٠ حركة</span></div>
+        <div class="mem" id="memGrid"></div>
+        <div class="gstat"><span id="memMsg">اقلب كرتين متشابهين</span><button class="btn sm" id="memNew">لعبة جديدة</button></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>أرقام مرتّبة</div><span class="badge" id="schTime">٠.٠ ث</span></div>
+        <div class="sch" id="schGrid"></div>
+        <div class="gstat"><span id="schMsg">دوس ١ ← ٩ بالترتيب</span><button class="btn sm" id="schNew">جديدة</button></div>
+      </div>
+    </section>
+
+    <!-- STUDY -->
+    <section class="view hide" id="v-study">
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>بومودورو</div><span class="badge" id="pomoBadge"><span dir="ltr">25 / 5</span></span></div>
+        <div class="tnum" id="pomoTime">25:00</div>
+        <div class="bar" style="margin:10px 0 12px"><i id="pomoBar"></i></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn pri" id="pomoBtn" style="flex:1">ابدأ التركيز</button>
+          <button class="btn" id="pomoBreak">بريك ٥ دقايق</button>
+        </div>
+        <p class="muted" style="margin:10px 0 0" id="pomoMsg">٢٥ دقيقة تركيز، بعدها ٥ دقايق راحة.</p>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>سجل المذاكرة</div><span class="badge" id="stTotal">٠ دقيقة النهاردة</span></div>
+        <input id="stName" placeholder="مذاكرة إيه؟ (مثال: رياضة)" maxlength="40">
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="stMin" type="number" inputmode="numeric" placeholder="عدد الدقايق">
+          <button class="btn pri" id="stAdd" style="flex:0 0 auto">أضف للسجل</button>
+        </div>
+        <div class="sep"></div>
+        <div id="stList"></div>
+        <div class="gstat"><span>إجمالي الأسبوع</span><span id="stWeek">٠ دقيقة</span></div>
+      </div>
+    </section>
+    <!-- COACH -->
+    <section class="view hide" id="v-coach">
+      <div class="card">
+        <div class="coach-head">
+          <div class="coach-av"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.6 8.6 0 0 1-3.9-.9L4 20.5l1.5-4.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg></div>
+          <div style="flex:1"><div class="coach-tt">المدرب</div><div class="coach-sub" id="coachSub">أوفلاين · على تليفونك</div></div>
+          <button class="btn sm" id="coachReset">جديد</button>
+        </div>
+        <div class="mode" id="coachMode">
+          <button data-mode="off" class="on">أوفلاين</button>
+          <button data-mode="on">أونلاين (AI)</button>
+        </div>
+        <p class="mode-note" id="coachModeNote"></p>
+        <div class="gen-stat" id="genStat"></div>
+        <div class="chat" id="chatBox"></div>
+        <div class="qchips" id="chatChips"></div>
+        <div class="chat-in">
+          <input id="chatInput" placeholder="اكتب هنا..." maxlength="400" autocomplete="off">
+          <button class="snd" id="chatSend" title="ابعت"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 8 6 8z"/></svg></button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>مزاجك الأسبوع ده</div></div>
+        <div class="moods" id="moodStrip"></div>
+      </div>
+      <div class="card note">
+        <div class="ch"><div class="h"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/></svg>الخصوصية والمود</div></div>
+        <p>المدرب ده مش شخص حقيقي ومش ذكاء اصطناعي حي. المود الأوفلاين ردوده مكتوبة مقدمًا وبتتغير حسب كلامك، وكل حاجة على تليفونك.</p>
+        <p>المود الأونلاين اختياري وبيحتاج نت: اللي بتكتبه في الشات بيتبعت لخدمة خارجية على الإنترنت. باقي التطبيق كله مبيطلعش منه حاجة.</p>
+        <p style="margin:0">مفيش هنا نصيحة طبية. ولو حسيت إنك في خطر على نفسك، كلم حد من أهلك أو دكتور حالًا.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+    <button data-go="progress"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>تقدّمي</button>
+    <button data-go="tools"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>أدوات</button>
+    <button data-go="duaa"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>أدعية</button>
+    <button data-go="games"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 12h3M9.5 10.5v3M16 11h.01M18 13.5h.01"/></svg>ألعاب</button>
+    <button data-go="study"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7M8 11h7"/></svg>مذاكرة</button>
+    <button data-go="coach"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.6 8.6 0 0 1-3.9-.9L4 20.5l1.5-4.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg>مدرب</button>
+  </nav>
+</div>
+<div id="toast"></div>
+<div id="cfLayer"></div>
+<script>
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const pad2 = n => String(n).padStart(2,'0');
+const KEY = 'khotti.v2', OLDKEY = 'khotti.v1';
+const DEF = {pin:null, start:null, relapses:[], best:0, study:{}, games:{}, created:null, theme:'indigo',
+             lockAfter:20, hidePreview:false, wrong:0, coolUntil:0, celeb:[], nowIdx:0, duaIdx:null, badges:{}, bio:null};
+const REG_KEY = 'khotti.profiles';
+function baseState(){ return JSON.parse(JSON.stringify(DEF)); }
+let S = baseState();
+let REG = {v:1, list:[]};
+let ACTIVE = null;
+function profKey(id){ return 'khotti.p.' + id; }
+function normState(raw){
+  const st = Object.assign(baseState(), raw || {});
+  if (!Array.isArray(st.relapses)) st.relapses = [];
+  if (!Array.isArray(st.celeb)) st.celeb = [];
+  if (!st.study || typeof st.study !== 'object') st.study = {};
+  if (!st.games || typeof st.games !== 'object') st.games = {};
+  return st;
+}
+function loadReg(){
+  let r = null;
+  try { r = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); } catch(e){ r = null; }
+  REG = (r && Array.isArray(r.list)) ? r : {v:1, list:[]};
+  if (!Array.isArray(REG.list)) REG.list = [];
+}
+function saveReg(){ try { localStorage.setItem(REG_KEY, JSON.stringify(REG)); } catch(e){} }
+function loadProfile(id){
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(profKey(id)) || 'null'); } catch(e){ raw = null; }
+  return normState(raw);
+}
+function save(){ if (!ACTIVE) return; try { localStorage.setItem(profKey(ACTIVE.id), JSON.stringify(S)); } catch(e){} }
+function ensureStart(){ if (!S.start){ S.start = TODAY(); S.created = S.start; save(); } }
+function migrateLegacy(){
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ old = null; }
+  if (!old){ try { old = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); } catch(e){ old = null; } }
+  if (!old) return false;
+  const st = normState(old);
+  if (!st.start) st.start = TODAY();
+  const id = 'p1';
+  try { localStorage.setItem(profKey(id), JSON.stringify(st)); } catch(e){}
+  REG.list = [{id: id, name: 'أنا', created: Date.now()}];
+  saveReg();
+  return true;
+}
+const iso = (d=new Date()) => d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+const parseISO = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); };
+const daysBetween = (a,b) => Math.round((parseISO(b) - parseISO(a)) / 86400000);
+const TODAY = () => iso(new Date());
+const AR_DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const ARN = '٠١٢٣٤٥٦٧٨٩';
+const toAr = n => String(n).replace(/[0-9]/g, d => ARN[+d]);
+const toEn = s => String(s).replace(/[٠-٩]/g, d => String(ARN.indexOf(d)));
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2400); }
+function hideToast(){ const t = $('#toast'); if (!t) return; clearTimeout(t._t); t.classList.remove('show'); }
+function buzz(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+if (!S.start) { S.start = TODAY(); S.created = S.start; save(); }
+function streak(){ const d = daysBetween(S.start, TODAY()); return d > 0 ? d : 0; }
+function bestStreak(){ return Math.max(S.best || 0, streak()); }
+function fmtMin(m){ m = Math.round(m); if (m < 60) return m + ' دقيقة'; const h = Math.floor(m/60), r = m%60; return h + ' ساعة' + (r ? ' و' + r + ' دقيقة' : ''); }
+
+/* ================= animations ================= */
+function clearConfetti(){ const l = $('#cfLayer'); if (l) l.innerHTML = ''; }
+function confetti(n){
+  const layer = $('#cfLayer'); if (!layer) return;
+  layer.innerHTML = '';
+  const colors = themeConfetti();
+  n = n || 64;
+  for (let i = 0; i < n; i++){
+    const d = document.createElement('i');
+    d.className = 'cf';
+    d.style.left = (Math.random()*100) + 'vw';
+    d.style.background = colors[i % colors.length];
+    d.style.setProperty('--dx', (Math.random()*140 - 70).toFixed(0) + 'px');
+    d.style.setProperty('--rot', (Math.random()*900 - 450).toFixed(0) + 'deg');
+    d.style.animationDuration = (1.5 + Math.random()*1.2).toFixed(2) + 's';
+    d.style.animationDelay = (Math.random()*.4).toFixed(2) + 's';
+    d.style.width = (6 + Math.random()*6).toFixed(0) + 'px';
+    layer.appendChild(d);
+    d.addEventListener('animationend', () => d.remove());
+    setTimeout(()=>d.remove(), 3200);
+  }
+}
+function animateCounter(to){
+  const el = $('#hStreak');
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = to;
+  if (from === to){ el.textContent = to; return; }
+  const dur = 700, t0 = performance.now();
+  cancelAnimationFrame(el._raf);
+  const step = t => {
+    const p = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * e);
+    if (p < 1) el._raf = requestAnimationFrame(step);
+    else {
+      el.textContent = to;
+      el.classList.add('pop');
+      setTimeout(()=>el.classList.remove('pop'), 560);
+    }
+  };
+  el._raf = requestAnimationFrame(step);
+}
+function animateBar(el, pct){
+  if (!el) return;
+  el.style.width = '0%';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.style.width = Math.max(0, Math.min(100, pct)) + '%'; }));
+}
+
+/* ================= lock ================= */
+const PINLEN = 6;
+let buf = '', stage = 'enter', firstPin = '', coolT = null, locked = true;
+function paintDots(){
+  const d = $('#lockDots');
+  if (d.children.length !== PINLEN) d.innerHTML = Array.from({length:PINLEN},()=>'<i class="dot"></i>').join('');
+  Array.from(d.children).forEach((x,i)=>x.classList.toggle('on', i < buf.length));
+}
+function lockMsg(html){ $('#lockSub').innerHTML = html; }
+function setPadEnabled(on){ $('#lockPad').classList.toggle('dim', !on); }
+function shakeDots(){ const d = $('#lockDots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); setTimeout(()=>d.classList.remove('shake'), 360); }
+function coolLeft(){ return Math.max(0, Math.ceil(((S.coolUntil || 0) - Date.now()) / 1000)); }
+function startCoolTick(){
+  clearInterval(coolT); coolT = null;
+  if (coolLeft() <= 0){ setPadEnabled(true); return; }
+  const tick = () => {
+    const l = coolLeft();
+    if (l <= 0){
+      clearInterval(coolT); coolT = null; setPadEnabled(true); buf = ''; paintDots();
+      lockMsg(S.pin ? 'اكتب الرقم السري' : 'اختار رقم سري من ٦ أرقام');
+      return;
+    }
+    setPadEnabled(false);
+    lockMsg('استنى <b>' + l + '</b> ثانية وجرّب تاني');
+  };
+  tick();
+  coolT = setInterval(tick, 500);
+}
+function showPane(p){
+  ['panePick','panePin','paneNew'].forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.classList.toggle('hide', k !== p);
+  });
+}
+function initials(n){ const t = (n || '?').trim(); return t ? t.charAt(0) : '?'; }
+function renderPick(){
+  const box = $('#pickList');
+  if (!box) return;
+  box.innerHTML = REG.list.map(p =>
+    '<button class="pick-item" data-id="' + p.id + '"><span class="pick-av">' + esc(initials(p.name)) +
+    '</span><span class="pick-nm">' + esc(p.name) + '</span><span class="pick-lk">🔒</span></button>').join('');
+  $$('#pickList .pick-item').forEach(b => b.addEventListener('click', () => askPin(b.dataset.id)));
+}
+function showLock(){
+  locked = true;
+  ACTIVE = null;
+  coachSwitch();
+  hideToast();
+  clearConfetti();
+  document.title = 'ملاحظات';
+  const L = $('#lock');
+  L.classList.remove('hide'); L.classList.remove('on'); void L.offsetWidth; L.classList.add('on');
+  $('#app').classList.add('hide');
+  buf = ''; paintDots(); clearInterval(coolT); coolT = null;
+  renderPick();
+  if (!REG.list.length){ showNew(true); return; }
+  if (REG.list.length === 1){ askPin(REG.list[0].id); return; }
+  showPane('panePick');
+}
+function openNewPane(stay){
+  locked = true;
+  ACTIVE = null;
+  coachSwitch();
+  document.title = 'ملاحظات';
+  const L = $('#lock');
+  L.classList.remove('hide'); L.classList.remove('on'); void L.offsetWidth; L.classList.add('on');
+  $('#app').classList.add('hide');
+  showNew(false, !!stay);
+}
+function askPin(id){
+  const p = REG.list.filter(x => x.id === id)[0];
+  if (!p) return;
+  coachSwitch();
+  S = loadProfile(id);
+  ACTIVE = {id: id, name: p.name};
+  coachInit();
+  buf = ''; paintDots(); clearInterval(coolT); coolT = null;
+  $('#lockTitle').textContent = REG.list.length > 1 ? (p.name || 'ملاحظات') : 'ملاحظات';
+  $('#lockFoot').textContent = S.pin
+    ? '٦ أرقام. القفل بيرجع لوحده لما تسيب التطبيق، ومفيش استرجاع لو نسيت الرقم.'
+    : '٦ أرقام. لو نسيت الرقم مفيش استرجاع، فخليه في حاجة تفتكرها.';
+  if (!S.pin){ stage = 'set'; firstPin = ''; lockMsg('اختار رقم سري من ٦ أرقام'); }
+  else { stage = 'enter'; lockMsg('اكتب الرقم السري'); }
+  bioPaint();
+  showPane('panePin');
+  if (coolLeft() > 0) startCoolTick(); else setPadEnabled(true);
+}
+let newStay = false;
+function showNew(first, stay){
+  newStay = !!stay && !first;
+  buf = '';
+  $('#newTitle').textContent = first ? 'أول بروفايل' : 'إضافة شخص';
+  $('#newSub').textContent = first
+    ? 'اكتب اسمك ورقم سري ٦ أرقام. كل حاجة بتتخزن على تليفونك بس.'
+    : 'اسم ورقم سري ٦ أرقام. بياناته لوحده ومش هيشوف بتاعتك.';
+  $('#npName').value = ''; $('#npPin').value = ''; $('#npPin2').value = '';
+  $('#npBack').classList.toggle('hide', !!first || !REG.list.length);
+  showPane('paneNew');
+  setTimeout(() => { const n = $('#npName'); if (n) n.focus(); }, 140);
+}
+function createProfile(name, pin, stay){
+  const id = 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
+  REG.list.push({id: id, name: name, created: Date.now()});
+  saveReg();
+  coachSwitch();
+  S = baseState();
+  S.pin = pin; S.start = TODAY(); S.created = S.start;
+  ACTIVE = {id: id, name: name};
+  coachInit(); save();
+  if (stay){
+    ACTIVE = null;
+    showLock();
+    toast('بروفايل ' + name + ' اتضاف');
+    return;
+  }
+  unlock();
+  toast('بروفايل ' + name + ' جاهز');
+}
+function deleteProfile(){
+  if (!ACTIVE) return;
+  const id = ACTIVE.id, nm = ACTIVE.name;
+  try { localStorage.removeItem(profKey(id)); } catch(e){}
+  REG.list = REG.list.filter(x => x.id !== id);
+  saveReg();
+  ACTIVE = null;
+  closeSheet();
+  showLock();
+  toast('بروفايل ' + nm + ' اتمسح');
+}
+function unlock(){
+  locked = false;
+  ensureStart();
+  S.wrong = 0; S.coolUntil = 0; save();
+  clearInterval(coolT); coolT = null;
+  $('#lock').classList.add('hide');
+  $('#app').classList.remove('hide');
+  document.title = 'ملاحظات';
+  const who = $('#whoName');
+  if (who) who.textContent = ACTIVE ? ACTIVE.name : '';
+  applyTheme(S.theme);
+  revealPreview = false;
+  renderAll();
+  setTimeout(()=>{ const el = $('#hStreak'); if (el) el.dataset.v = 0; animateCounter(streak()); checkMilestone(); }, 60);
+}
+$('#pinBack').addEventListener('click', () => showLock());
+$('#npBack').addEventListener('click', () => showLock());
+$('#npCreate').addEventListener('click', () => {
+  const nm = ($('#npName').value || '').trim();
+  const a = toEn(($('#npPin').value || '').trim());
+  const b = toEn(($('#npPin2').value || '').trim());
+  if (!nm){ toast('اكتب الاسم'); return; }
+  if (!/^[0-9]{6}$/.test(a)){ toast('الرقم لازم ٦ أرقام'); return; }
+  if (a !== b){ toast('الرقمين مش زي بعض'); return; }
+  createProfile(nm, a, newStay);
+});
+function handlePin(){
+  const v = buf;
+  if (!S.pin){
+    if (stage === 'set'){
+      firstPin = v; stage = 'confirm'; buf = ''; paintDots(); lockMsg('أعد نفس الرقم تاني'); return;
+    }
+    if (v === firstPin){
+      S.pin = v; S.wrong = 0; save(); buzz(20); toast('القفل اتفعّل'); unlock(); return;
+    }
+    stage = 'set'; firstPin = ''; buf = ''; paintDots(); shakeDots(); lockMsg('الرقمين مش زي بعض. جرّب تاني'); return;
+  }
+  if (v === S.pin){ buzz(15); unlock(); return; }
+  S.wrong = (S.wrong || 0) + 1;
+  buf = ''; paintDots(); shakeDots();
+  if (S.wrong >= 3){
+    const wait = Math.min(300, 30 * Math.pow(2, S.wrong - 3));
+    S.coolUntil = Date.now() + wait * 1000; save();
+    startCoolTick();
+  } else {
+    lockMsg('رقم غلط. جرّب تاني');
+  }
+}
+function buildPad(){
+  const keys = ['1','2','3','4','5','6','7','8','9','back','0','clear'];
+  $('#lockPad').innerHTML = keys.map(k => {
+    if (k === 'back') return '<button class="alt" data-k="back">⌫</button>';
+    if (k === 'clear') return '<button class="alt" data-k="clear">مسح</button>';
+    return '<button data-k="' + k + '">' + k + '</button>';
+  }).join('');
+  $('#lockPad').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (coolLeft() > 0) return;
+    const k = b.dataset.k;
+    if (k === 'back'){ buf = buf.slice(0,-1); paintDots(); return; }
+    if (k === 'clear'){ buf = ''; paintDots(); return; }
+    if (buf.length < PINLEN){
+      buf += k; paintDots(); buzz(8);
+      if (buf.length === PINLEN) setTimeout(handlePin, 150);
+    }
+  });
+}
+$('#bioBtn').addEventListener('click', async () => {
+  try {
+    const ok = await bioUnlock();
+    if (!ok) toast('استخدم الكود');
+  } catch (e){ toast('استخدم الكود'); }
+});
+$('#btnLock').addEventListener('click', () => showLock());
+
+/* re-lock when the app loses focus for a while */
+let awaySince = 0;
+function noteAway(){ if (locked || !S.pin) return; if (!awaySince) awaySince = Date.now(); }
+function checkAway(){
+  if (!awaySince) return;
+  const away = Date.now() - awaySince; awaySince = 0;
+  if (locked || !S.pin) return;
+  if (away >= (S.lockAfter || 0) * 1000) showLock();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) noteAway(); else checkAway(); });
+window.addEventListener('blur', noteAway);
+window.addEventListener('focus', checkAway);
+window.addEventListener('pagehide', noteAway);
+
+/* ================= navigation ================= */
+const VIEWS = ['home','progress','tools','duaa','games','study','coach'];
+let curView = 'home';
+function go(name){
+  if (!VIEWS.includes(name)) name = 'home';
+  hideToast();
+  clearConfetti();
+  const dir = VIEWS.indexOf(name) >= VIEWS.indexOf(curView) ? 'anim-r' : 'anim-l';
+  curView = name;
+  VIEWS.forEach(v => {
+    const el = $('#v-' + v); if (!el) return;
+    const on = v === name;
+    el.classList.toggle('hide', !on);
+    el.classList.remove('anim-r','anim-l');
+    if (on){ void el.offsetWidth; el.classList.add(dir); }
+  });
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === name));
+  window.scrollTo({top:0, behavior:'auto'});
+  if (name === 'progress'){ renderProgress(); renderAllStats(); }
+  if (name === 'study') renderStudy();
+  if (name === 'home') renderHome();
+  if (name === 'duaa') renderDua();
+  if (name === 'games') { memNew(); schNew(); renderGames(); }
+  if (name === 'coach') coachOpen();
+}
+$$('#nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+$$('[data-go]').forEach(b => {
+  if (b.closest('#nav')) return;
+  b.addEventListener('click', () => {
+    go(b.dataset.go);
+    const o = b.dataset.open;
+    if (o) setTimeout(()=>{ const t = document.getElementById(o); if (t) t.scrollIntoView({behavior:'smooth', block:'start'}); }, 140);
+  });
+});
+
+/* ================= content ================= */
+const CHEER = [
+  'كل يوم بتعدّيه مش بيتحسب على اللي قبله. بيتحسب ليك.',
+  'مش لازم تكون قوي طول الوقت. محتاج بس متسيبش.',
+  'الرغبة موجة: بتعلى، توصل قمتها، وبعدها بتنزل لوحدها. مش لازم تعمل حاجة.',
+  'انت مش الأفكار اللي بتيجي في دماغك. انت اللي بتعمله بعدها.',
+  'لو وقعت، اللي بيوقّف فعلًا إنك تسيب الموضوع كله. اقف على رجلك وكمّل.',
+  'النوم المنتظم والمشي اليومي بيقللوا الرغبة من غير ما تحاول كتير.',
+  'الصبر مش إنك تستحمل. الصبر إنك تكمّل.',
+  'يوم واحد كويس يستاهل. مش لازم تبص بعيد أوي.',
+  'لو عايز تفهم نفسك أكتر، اكتب اللي حصل قبل المرة اللي رجعت فيها.',
+  'اللي بتعمله دلوقتي هو اللي بيبني اللي جاي.',
+  'مفيش حد كامل. اللي بيفرق إنك بتحاول بجد.',
+  'متقارنش نفسك بحد. قارن نفسك بنفسك الشهر اللي فات.',
+  'الفراغ أخطر من الرغبة. خلي عندك حاجة تعملها على طول.',
+  'بتتحسن حتى لو مش حاسس. الجسم والعقل بياخدوا وقت.',
+  'النهاردة مش محتاج تنتصر على طول الطريق. محتاج تنتصر على الساعة دي بس.'
+];
+const NOWS = [
+  'قوم اشرب كوباية مية واقف.',
+  'اطلع من الأوضة دقيقتين. غيّر المكان.',
+  'افتح تمرين التنفّس واعمل ٣ دورات.',
+  'ابعت رسالة لحد بتحبه تسأل عليه.',
+  'اغسل وشك بمية ساقعة.',
+  'اعمل ٢٠ ضغط أو ٣٠ سكوات دلوقتي.',
+  'سيب الموبايل على التسريحة وارجع بعد ٥ دقايق.',
+  'اكتب في الملاحظات ٣ حاجات حاسس بيها دلوقتي.',
+  'افتح أرقام مرتّبة والعب جولة.',
+  'اقرا دعاء واحد بصوت واطي.',
+  'حط إيدك تحت مية ساقعة ٣٠ ثانية.',
+  'افتح بومودورو ٢٥ دقيقة وذاكر حاجة واحدة صغيرة.',
+  'اتوضى وصلي ركعتين، ولو مش وقته اقعد دقيقة ساكت.',
+  'اطلع على البلكونة وخد ١٠ نفس عميق.'
+];
+const TIPS = [
+  'أصعب وقت عندك هو وقت الفراغ. حطّ خطط صغيرة قبل ما يجي.',
+  'الموبايل في السرير هو أشهر سبب للانتكاسة. سيب الموبايل بره السرير.',
+  'اقفل المواقع اللي بتفتح الباب ده. السياج أرخص من الندم.',
+  'كل مرة تستنى ١٠ دقايق، الرغبة بتضعف لوحدها. جرّبها وانت هتشوف.',
+  'يوم صعب وانت بتقاوم أفضل من يوم سهل وانت مسلّم.',
+  'نوم منتظم وحركة يومية بيقللوا الرغبة بشكل واضح.',
+  'سجّل تقدمك، حتى في اليوم اللي مش حابب تسجله.',
+  'متقارنش نفسك بحد. قارن نفسك النهاردة بنفسك الشهر اللي فات.'
+];
+/* ================= duaa content ================= */
+const DUA_SECS = [
+  {k:'now',    n:'لحظة الرغبة'},
+  {k:'iffa',   n:'العفاف والتحكّم'},
+  {k:'thabat', n:'الثبات'},
+  {k:'fitna',  n:'الحماية من الفتنة'},
+  {k:'tawba',  n:'التوبة والرجوع'},
+  {k:'hamm',   n:'الهم والضيق'}
+];
+const DUAS = [
+{sec:'now', t:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+ m:'أول كلمة تقولها أول ما تحس بالرغبة، وبعدها قوم غيّر مكانك.',
+ s:'رواه البخاري ومسلم'},
+{sec:'now', t:'رَبِّ السِّجْنُ أَحَبُّ إِلَيَّ مِمَّا يَدْعُونَنِي إِلَيْهِ، وَإِلَّا تَصْرِفْ عَنِّي كَيْدَهُنَّ أَصْبُ إِلَيْهِنَّ وَأَكُنْ مِنَ الْجَاهِلِينَ',
+ m:'دعاء يوسف: يا رب اصرف عني اللي بيشدّني للغلط، أنا لوحدي مش قادر.',
+ s:'يوسف ٣٣'},
+{sec:'now', t:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+ m:'مفيش حيلة ولا قوة من غير ربنا. قولها كذا مرة وانت بتستنى الموجة تعدّي.',
+ s:'رواه البخاري ومسلم'},
+{sec:'now', t:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
+ m:'كفاية إن ربنا معايا، وهو اللي أتوكّل عليه.',
+ s:'آل عمران ١٧٣'},
+{sec:'now', t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَمِنْ شَرِّ بَصَرِي وَمِنْ شَرِّ لِسَانِي وَمِنْ شَرِّ قَلْبِي وَمِنْ شَرِّ مَنِيِّي',
+ m:'حماية من شر اللي تسمعه وتشوفه، ومن شر اللي جواك انت نفسك.',
+ s:'رواه أبو داود، وصححه الألباني'},
+{sec:'now', t:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+ m:'حصن تقوله الصبح والمساء، ومعاه محدش يقدر يوصلك بضرر.',
+ s:'رواه أبو داود والترمذي، وصححه الألباني'},
+
+{sec:'iffa', t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى',
+ m:'أشهر دعاء للعفة: هداية وتقوى وعفاف، وإنك تبقى غني عن الحرام.',
+ s:'رواه مسلم'},
+{sec:'iffa', t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ مُنْكَرَاتِ الْأَخْلَاقِ وَالْأَعْمَالِ وَالْأَهْوَاءِ',
+ m:'حماية من الأخلاق والأفعال والأهواء اللي الواحد بيكرهها في نفسه.',
+ s:'رواه الترمذي، وحسّنه الألباني'},
+{sec:'iffa', t:'اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا تَحُولُ بِهِ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ، وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ، وَمِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مَصَائِبَ الدُّنْيَا',
+ m:'خشية تمنعك من المعصية، وطاعة توصّلك الجنة، ويقين يهوّن عليك التعب.',
+ s:'رواه الترمذي، وحسّنه الألباني'},
+{sec:'iffa', t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا',
+ m:'حماية من نفس مش بتشبع، ومن قلب قاسي، ومن علم من غير فايدة.',
+ s:'رواه مسلم'},
+{sec:'iffa', t:'رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا',
+ m:'رحمة من عندك، وطريق صح قدامي.',
+ s:'الكهف ١٠'},
+{sec:'iffa', t:'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',
+ m:'كفاية الحلال عن الحرام، والغنى بفضلك عن أي حد تاني.',
+ s:'رواه الترمذي، وحسّنه الألباني'},
+
+{sec:'thabat', t:'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',
+ m:'يا اللي بتحوّل القلوب، خلّي قلبي ثابت على اللي أنا مقتنع بيه.',
+ s:'رواه الترمذي، وصححه الألباني'},
+{sec:'thabat', t:'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ',
+ m:'متخلّيش قلبي يميل بعد ما عرفت الطريق، وهبلي رحمة من عندك.',
+ s:'آل عمران ٨'},
+{sec:'thabat', t:'رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا',
+ m:'يا رب نزّل علينا صبر، وخلّي رجلينا ثابتة.',
+ s:'البقرة ٢٥٠'},
+{sec:'thabat', t:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',
+ m:'أصلح لي كل حالي، ومتسيبنيش لنفسي ولا للحظة.',
+ s:'رواه الترمذي، وحسّنه الألباني'},
+{sec:'thabat', t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ',
+ m:'خلي هدفك بعيد شوية: جنة، ونجاة من النار.',
+ s:'رواه أبو داود، وصححه الألباني'},
+{sec:'thabat', t:'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
+ m:'ساعدني إني أفتكرك، وأشكرك، وأعبدك بطريقة حلوة.',
+ s:'رواه أبو داود، وصححه الألباني'},
+
+{sec:'fitna', t:'رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ',
+ m:'استعاذة من وساوس الشيطان ومن إنه يبقى قريب منك.',
+ s:'المؤمنون ٩٧–٩٨'},
+{sec:'fitna', t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ',
+ m:'حماية من فتنة الحياة وفتنة الموت، ومن كل حاجة تفتن الواحد.',
+ s:'رواه البخاري ومسلم'},
+{sec:'fitna', t:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+ m:'كلمات بسيطة تحميك من شر أي حاجة حواليك.',
+ s:'رواه مسلم'},
+{sec:'fitna', t:'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ',
+ m:'عافية في الجسم والسمع والبصر: الحواس اللي الرغبة بتدخل منها.',
+ s:'رواه أبو داود، وحسّنه الألباني'},
+{sec:'fitna', t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ',
+ m:'متسيبش النعمة تروح مني، ولا العافية تتغير.',
+ s:'رواه مسلم'},
+{sec:'fitna', t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ',
+ m:'حماية من الخوف اللي بيمنعك، ومن البخل اللي بيحبسك.',
+ s:'رواه البخاري ومسلم'},
+
+{sec:'tawba', t:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+ m:'سيد الاستغفار: تعترف بالنعمة وبالذنب، وتطلب المغفرة. قوله الصبح والمساء.',
+ s:'رواه البخاري'},
+{sec:'tawba', t:'اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ',
+ m:'مغفرة لكل حاجة: الصغيرة والكبيرة، واللي حد يعرفها واللي محدش يعرفها.',
+ s:'رواه مسلم'},
+{sec:'tawba', t:'اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ',
+ m:'اعتراف بسيط بالتقصير، وطلب مغفرة ورحمة من غير يأس.',
+ s:'رواه البخاري ومسلم'},
+{sec:'tawba', t:'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ',
+ m:'دعاء قصير تقوله بعد أي رجوع، وبعد أي تقصير في اليوم.',
+ s:'رواه أبو داود، وصححه الألباني'},
+{sec:'tawba', t:'رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا',
+ m:'لو غلطت أو نسيت، متحاسبنيش على اللي مش في إيدي.',
+ s:'البقرة ٢٨٦'},
+{sec:'tawba', t:'رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ',
+ m:'أقصر دعاء للرجوع: مغفرة ورحمة.',
+ s:'المؤمنون ١١٨'},
+
+{sec:'hamm', t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',
+ m:'من القلق والحزن، ومن الكسل والعجز، ومن كل حاجة بتشدّك لتحت.',
+ s:'رواه البخاري'},
+{sec:'hamm', t:'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',
+ m:'دعاء يونس في بطن الحوت، بيتقال في أضيق لحظة.',
+ s:'الأنبياء ٨٧'},
+{sec:'hamm', t:'لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ',
+ m:'دعاء الضيق والكرب، النبي ﷺ كان يقوله وقت الشدة.',
+ s:'رواه البخاري ومسلم'},
+{sec:'hamm', t:'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي',
+ m:'افتح صدري وسهّل عليّ اللي جاي.',
+ s:'طه ٢٥–٢٦'},
+{sec:'hamm', t:'اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ',
+ m:'رجاء في الرحمة، وإنك متسيبنيش لنفسي لوحدي.',
+ s:'رواه أبو داود، وحسّنه الألباني'},
+{sec:'hamm', t:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+ m:'خير في الدنيا وخير في الآخرة، ونجاة.',
+ s:'البقرة ٢٠١'},
+{sec:'hamm', t:'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
+ m:'دعاء لمستقبل حلو: بيت وأسرة تفرّح قلبك.',
+ s:'الفرقان ٧٤'}
+];
+
+/* ================= home ================= */
+let revealPreview = false, cheerI = 0, cheerT = null;
+function duaToday(){
+  if (S.duaIdx === null || S.duaIdx === undefined) return Math.floor(Date.now() / 86400000) % DUAS.length;
+  return S.duaIdx % DUAS.length;
+}
+function renderHome(){
+  const st = streak();
+  const hide = S.hidePreview && !revealPreview;
+  const nEl = $('#hStreak'), uEl = $('#hUnit');
+  $('#hEye').classList.toggle('hide', !hide);
+  if (hide){
+    nEl.textContent = '•••';
+    nEl.dataset.v = st;
+    uEl.textContent = 'المعاينة مخفية';
+  } else {
+    nEl.textContent = st;
+    nEl.dataset.v = st;
+    uEl.textContent = st === 1 ? 'يوم واحد' : (st === 0 ? 'لسه بدأت' : 'يوم');
+  }
+  let m;
+  if (st === 0) m = 'النهاردة أول يوم. عدّي الساعات الأولى وانت أقوى.';
+  else if (st < 3) m = 'أول يومين أصعب حاجة. كمّل.';
+  else if (st < 7) m = 'الأرقام بتبدأ تبان. ' + st + ' أيام مش قليلين.';
+  else if (st < 30) m = 'أسبوع كامل تقريبًا. جسمك بيمشي على نظام جديد.';
+  else m = 'أكتر من ' + st + ' يوم. ده إنجاز حقيقي.';
+  $('#hMsg').textContent = m;
+
+  const wk = $('#hWeek'); wk.innerHTML = '';
+  for (let i = 6; i >= 0; i--){
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const s = iso(d);
+    const i2 = document.createElement('i');
+    if (daysBetween(S.start, s) >= 0 && !S.relapses.some(r => r.date === s)) i2.className = 'on';
+    if (i === 0) i2.className += ' today';
+    wk.appendChild(i2);
+  }
+  wk.style.opacity = hide ? '.35' : '1';
+
+  const MS = [1,3,7,14,21,30,45,60,90,120,180,365];
+  const next = MS.find(x => x > st) || (st + 30);
+  const prev = MS.filter(x => x <= st).pop() || 0;
+  const pct = Math.max(4, Math.min(100, Math.round((st - prev) / (next - prev) * 100)));
+  const goal = $('#hGoal');
+  goal.classList.toggle('hide', hide);
+  if (!hide){
+    goal.innerHTML = (st >= 365 ? '<span>سنة كاملة من غيرها</span><span>' + st + ' يوم</span>'
+      : '<span>الهدف الجاي ' + next + ' يوم</span><span>باقي ' + (next - st) + '</span>') + '<div class="b"><i id="hGoalBar"></i></div>';
+    animateBar($('#hGoalBar'), pct);
+  }
+
+  $('#hCheer').textContent = CHEER[cheerI % CHEER.length];
+  $('#nowTxt').textContent = NOWS[S.nowIdx % NOWS.length];
+  $('#hTip').textContent = TIPS[Math.floor(Date.now() / 86400000) % TIPS.length];
+  $('#hBadge').textContent = bestStreak() > 0 ? 'أفضل رقم ' + bestStreak() : 'نصيحة';
+  const lastMood = (S.coach && S.coach.moods && S.coach.moods.length) ? S.coach.moods[S.coach.moods.length - 1] : null;
+  if ($('#coachHomeSub')){
+    $('#coachHomeSub').textContent = lastMood
+      ? ('آخر مرة: ' + ((MOODS[lastMood.k] || {}).n || 'كلام') + ' · ' + moodDay(lastMood.d))
+      : 'عامل ايه النهاردة؟';
+    $('#coachHomeTxt').textContent = lastMood
+      ? 'أنا فاكر آخر مرة كلمتني. تحب نكمّل من هناك؟'
+      : 'قولي حاسس بإيه وأنا أكمّل معاك.';
+  }
+
+  const d = DUAS[duaToday()];
+  $('#hDuaT').textContent = d.t;
+  $('#hDuaM').textContent = d.m;
+  $('#hDuaS').textContent = d.s;
+  if (!cheerT) cheerT = setInterval(()=>{
+    const el = $('#hCheer');
+    el.classList.add('out');
+    setTimeout(()=>{ cheerI = (cheerI + 1) % CHEER.length; el.textContent = CHEER[cheerI]; el.classList.remove('out'); }, 380);
+  }, 9000);
+}
+$('#nowShuffle').addEventListener('click', () => {
+  let n = S.nowIdx;
+  while (n === S.nowIdx) n = Math.floor(Math.random() * NOWS.length);
+  S.nowIdx = n; save();
+  const el = $('#nowTxt'); el.style.opacity = '0';
+  setTimeout(()=>{ el.textContent = NOWS[n % NOWS.length]; el.style.opacity = '1'; }, 160);
+});
+$('#hEye').addEventListener('click', () => { revealPreview = true; renderHome(); animateCounter(streak()); });
+
+const MS_ALL = [1,3,7,14,21,30,45,60,90,120,180,365];
+function checkMilestone(){
+  const st = streak();
+  if (MS_ALL.includes(st) && !S.celeb.includes(st)){
+    S.celeb.push(st); save();
+    confetti(st >= 30 ? 90 : 64);
+    buzz([14,50,14]);
+    const msg = st === 1 ? 'أول يوم. البداية أهم من كل حاجة.'
+      : st === 3 ? '٣ أيام. أول أصعب حاجة عدّيتها.'
+      : st === 7 ? 'أسبوع كامل! ده مش صدفة.'
+      : st === 30 ? 'شهر كامل. حاجة كبيرة حصلت.'
+      : st + ' يوم متواصلين. كمّل.';
+    toast(msg);
+  }
+}
+
+/* ================= progress ================= */
+let calY = new Date().getFullYear(), calM = new Date().getMonth();
+function renderProgress(){
+  const st = streak();
+  $('#pStreak').textContent = st;
+  $('#pBest').textContent = bestStreak();
+  $('#pBack').textContent = S.relapses.length;
+  $('#calTitle').textContent = AR_MONTHS[calM] + ' ' + calY;
+  const first = new Date(calY, calM, 1);
+  const days = new Date(calY, calM + 1, 0).getDate();
+  const lead = (first.getDay() + 1) % 7;
+  let h = '';
+  for (let i = 0; i < lead; i++) h += '<b class="blank"></b>';
+  const t = TODAY();
+  for (let d = 1; d <= days; d++){
+    const s = iso(new Date(calY, calM, d));
+    let cls = '';
+    if (S.relapses.some(r => r.date === s)) cls = 'bad';
+    else if (daysBetween(S.start, s) >= 0 && daysBetween(s, t) >= 0) cls = 'clean';
+    if (s === t) cls += ' today';
+    h += '<b class="' + cls + '">' + d + '</b>';
+  }
+  $('#calGrid').innerHTML = h;
+  const hist = $('#pHist');
+  if (!S.relapses.length){
+    hist.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><path d="M12 21V10M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 16c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg>لسه ما رجعتش ولا مرة. استمر.</div>';
+  } else {
+    hist.innerHTML = S.relapses.slice().reverse().map((r, idx) => {
+      const d = parseISO(r.date);
+      const n = S.relapses.length - idx;
+      return '<div class="log-row"><div><div>' + r.date + '</div><div class="d">' + AR_DAYS[d.getDay()] + ' · عدّاك ' + r.len + ' يوم</div></div><div style="color:var(--dim2);font-size:12px">محاولة ' + n + '</div></div>';
+    }).join('');
+  }
+}
+$('#calPrev').addEventListener('click', () => { calM--; if (calM < 0){ calM = 11; calY--; } renderProgress(); });
+$('#calNext').addEventListener('click', () => { calM++; if (calM > 11){ calM = 0; calY++; } renderProgress(); });
+let resetArmed = false;
+$('#btnReset').addEventListener('click', () => {
+  const b = $('#btnReset');
+  if (!resetArmed){
+    resetArmed = true; b.textContent = 'متأكد؟ اضغط تاني للبدء من جديد';
+    setTimeout(() => { if (resetArmed){ resetArmed = false; b.textContent = 'رجعت تاني؟ ابدأ العدّ من جديد'; } }, 5000);
+    return;
+  }
+  resetArmed = false; b.textContent = 'رجعت تاني؟ ابدأ العدّ من جديد';
+  const len = streak();
+  if (len > 0){ S.relapses.push({date: TODAY(), len: len}); S.best = Math.max(S.best || 0, len); }
+  S.start = TODAY(); S.celeb = []; save();
+  renderAll(); animateCounter(0);
+  toast(len > 0 ? 'سجلنا ' + len + ' يوم. ابدأ من جديد، مش من الصفر.' : 'عدّاد جديد بدأ');
+});
+
+/* ================= tools: breathing ================= */
+const BR = [{n:'شهيق', s:4, c:'in'}, {n:'احبس', s:4, c:'in'}, {n:'زفير', s:4, c:'out'}, {n:'احبس', s:4, c:'out'}];
+let brOn = false, brI = 0, brLeft = 4, brCyc = 0, brT = null;
+function brPaint(){
+  const o = $('#brOrb');
+  $('#brPhase').textContent = brOn ? BR[brI].n : 'جاهز';
+  $('#brSec').textContent = brOn ? brLeft : '٤';
+  $('#brCount').textContent = brCyc + ' دورة';
+  $('#brBtn').textContent = brOn ? 'وقّف' : 'ابدأ التمرين';
+  o.classList.remove('in','out');
+  o.classList.toggle('idle', !brOn);
+  if (brOn) o.classList.add(BR[brI].c);
+}
+function brStart(){
+  brOn = true; brI = 0; brLeft = BR[0].s; brCyc = 0; brPaint();
+  clearInterval(brT);
+  brT = setInterval(() => {
+    brLeft--;
+    if (brLeft <= 0){
+      brI = (brI + 1) % 4;
+      if (brI === 0) brCyc++;
+      brLeft = BR[brI].s;
+      if (brCyc >= 6 && brI === 0){ brStop(); confetti(30); toast('خلصت ٦ دورات. جسمك أهدى؟'); return; }
+    }
+    brPaint();
+  }, 1000);
+}
+function brStop(){ brOn = false; clearInterval(brT); brT = null; brPaint(); }
+$('#brBtn').addEventListener('click', () => { if (brOn) brStop(); else brStart(); });
+
+/* ================= tools: delay timer ================= */
+let dlMin = 10, dlLeft = 600, dlOn = false, dlT = null;
+function dlPaint(){
+  const total = dlMin * 60;
+  const l = Math.max(0, dlLeft);
+  $('#dlTime').textContent = pad2(Math.floor(l/60)) + ':' + pad2(l % 60);
+  $('#dlBar').style.width = Math.min(100, (1 - l / total) * 100) + '%';
+  $('#dlBtn').textContent = dlOn ? 'وقّف' : (l === total ? 'ابدأ' : 'كمّل');
+}
+function dlStart(){
+  if (dlLeft <= 0) dlLeft = dlMin * 60;
+  dlOn = true; dlPaint();
+  clearInterval(dlT);
+  dlT = setInterval(() => {
+    dlLeft--;
+    if (dlLeft <= 0){
+      clearInterval(dlT); dlT = null; dlOn = false;
+      $('#dlMsg').textContent = 'خلصت الوقت. الرغبة غالبًا خفت. لو لسه موجودة، اعمل دورة تانية أو افتح التمرين.';
+      toast('خلصت! عدّيت الموجة.'); confetti(30); buzz([10,40,10]);
+    }
+    dlPaint();
+  }, 1000);
+}
+function dlStop(){ dlOn = false; clearInterval(dlT); dlT = null; dlPaint(); }
+$('#dlBtn').addEventListener('click', () => { if (dlOn) dlStop(); else dlStart(); });
+$('#dlReset').addEventListener('click', () => { dlStop(); dlLeft = dlMin * 60; $('#dlMsg').textContent = 'الرغبة بتبدأ قوية وبتضعف لوحدها. لو استنيت، بتعدّي.'; dlPaint(); });
+$('#dlChips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  $$('#dlChips .chip').forEach(c => c.classList.toggle('on', c === b));
+  dlMin = Number(b.dataset.min); dlStop(); dlLeft = dlMin * 60; dlPaint();
+});
+
+/* ================= tools: urge surfing ================= */
+const SURF = [
+  {t:'لاحظ', x:'سيب اللي في إيدك. خد نفس. قول لنفسك: "في رغبة موجودة دلوقتي" من غير ما تحكم عليها.'},
+  {t:'حدّد مكانها', x:'الرغبة حاسس بيها فين في جسمك؟ صدرك، بطنك، راسك؟ ركّز على الإحساس نفسه مش على الفكرة.'},
+  {t:'سمّيها', x:'سمّي الإحساس: ضيق، حرارة، شد. سمّيه بكلمة واحدة وسيبه، مش لازم تحلّه.'},
+  {t:'خد بالك من الموجة', x:'الرغبة مش خط مستقيم. بتعلى، توصل قمة، وبعدها تنزل لوحدها. انت مش لازم تعمل حاجة.'},
+  {t:'اختار خطوتك', x:'دلوقتي اختار حاجة من البدائل أو ابدأ عدّاد ١٠ دقايق. الموجة بتعدّي وانت واقف مكانك.'}
+];
+let sfI = 0;
+function sfPaint(){
+  const s = SURF[sfI];
+  $('#sfBody').innerHTML = '<div class="step"><div class="n">' + (sfI + 1) + '</div><div><h3>' + s.t + '</h3><div class="x">' + s.x + '</div></div></div>';
+  $('#sfBadge').innerHTML = '<span dir="ltr">' + (sfI + 1) + ' / 5</span>';
+  $('#sfBar').style.width = ((sfI + 1) / 5 * 100) + '%';
+  $('#sfPrev').style.opacity = sfI === 0 ? .45 : 1;
+}
+$('#sfNext').addEventListener('click', () => { if (sfI < 4){ sfI++; sfPaint(); } else { toast('تمام. انت اختارت، مش الرغبة.'); sfI = 0; sfPaint(); } });
+$('#sfPrev').addEventListener('click', () => { if (sfI > 0){ sfI--; sfPaint(); } });
+
+/* ================= tools: alternatives ================= */
+const ALTS = [
+  'دش بمية ساقعة دقيقة واحدة',
+  'اشرب كوباية مية كاملة على الوقفة',
+  'اطلع بره البيت 10 دقايق',
+  '20 ضغط أو 30 سكوات',
+  'كلم صاحبك أو حد من أهلك',
+  'اسمع حاجة هادية وقفل عينك',
+  'اكتب اللي حاسس بيه في الملاحظات',
+  'اتوضى وصلي ركعتين',
+  'حط إيدك تحت مية ساقعة 30 ثانية',
+  'نام بدري لو الوقت ليل'
+];
+function paintAlts(){ $('#altList').innerHTML = ALTS.map(a => '<div class="alt"><span class="dot"></span><span>' + a + '</span></div>').join(''); }
+
+/* ================= tools: knowledge ================= */
+const ACC = [
+  ['مين انت مش مشكلة','الميل اللي حاسس بيه مش عيب ومش مرض، ومش محتاج حد "يعالجك" منه. التطبيق ده مش معمول عشان يغيّر مين انت. معمول عشان تكون انت اللي بتختار، مش العادة هي اللي بتختار عنك.'],
+  ['إيه اللي بيحصل فعلًا؟','الاستمناء والمشاهدة حاجات شائعة جدًا، ومش أمراض في نفسها. المشكلة مش إنها موجودة، المشكلة لما تبقى هي الحل الوحيد اللي بتلجأ له للتوتر أو الملل أو الوحدة، فتاخد وقت ومزاج أكتر من اللازم.'],
+  ['التأثير على التركيز والمزاج','اللي بيحصل إن الدماغ بتربط الرغبة بمكافأة سريعة. مع الوقت ممكن تحتاج محفّز أقوى، وده اللي ناس كتير بتوصفه بـ"قلة التركيز" أو "خمول" بعدها. الحاجات دي انطباعات شخصية متكررة، والأبحاث فيها لسه مش قاطعة. اللي مؤكد إن قلة النوم والذنب المستمر بيأثروا على المزاج والتركيز بشكل واضح.'],
+  ['إمتى تبقى مشكلة؟','لما تلاقي نفسك: بتأجل مذاكرة أو واجبات عشانها · بتقضي وقت أكتر مما نويت · بتحس بخمول أو ذنب بعدها · بتأثر على نومك · صعب تبطّل لو حاولت. لو واحد أو اتنين من دول حاصلين معاك، التطبيق ده معمول لك.'],
+  ['اللي بيساعد فعلًا','نوم منتظم · حركة يومية ولو ٢٠ دقيقة · سيب الموبايل بره السرير · اقفل المواقع اللي بتفتح الباب ده · خطّة جاهزة لوقت الفراغ · عدّاد تشوفه كل يوم · وبديل جاهز لما الرغبة تيجي.'],
+  ['لو رجعت تاني','الرجوع مش فشل، ده جزء من إنك بتحاول. اللي بيوقّف فعلًا هو إنك تسيب الموضوع كله بعد أول رجوع. سجّلها في التطبيق، ابدأ العدّ من جديد، وشوف إيه اللي كان مختلف المرة دي عشان تتفاداه المرة الجاية.']
+];
+function paintAcc(){
+  $('#accList').innerHTML = ACC.map((a,i) => '<div class="acc' + (i === 0 ? ' open' : '') + '" data-i="' + i + '"><button><span>' + a[0] + '</span><span class="ar">›</span></button><div class="body">' + a[1] + '</div></div>').join('');
+  $$('#accList .acc > button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+}
+
+/* ================= duaa ================= */
+let duaSec = 'all';
+function renderDuaTabs(){
+  const counts = {};
+  DUAS.forEach(d => { counts[d.sec] = (counts[d.sec] || 0) + 1; });
+  const tabs = [{k:'all', n:'الكل'}].concat(DUA_SECS);
+  $('#duaTabs').innerHTML = tabs.map(t =>
+    '<button class="chip' + (duaSec === t.k ? ' on' : '') + '" data-sec="' + t.k + '">' +
+    t.n + (t.k === 'all' ? '' : ' · ' + toAr(counts[t.k] || 0)) + '</button>').join('');
+}
+function duaCard(x){
+  return '<div class="dua-item"><div class="t">' + x.t + '</div><div class="m">' + x.m + '</div><div class="s">' + x.s + '</div></div>';
+}
+function renderDua(){
+  const d = DUAS[duaToday()];
+  $('#dhTxt').textContent = d.t;
+  $('#dhMean').textContent = d.m;
+  $('#dhSrc').textContent = d.s;
+  $('#duaCount').textContent = toAr(DUAS.length) + ' دعاء';
+  renderDuaTabs();
+  if (duaSec === 'all'){
+    $('#duaList').innerHTML = DUA_SECS.map(s => {
+      const items = DUAS.filter(x => x.sec === s.k);
+      if (!items.length) return '';
+      return '<div class="dua-sec-h">' + s.n + '</div>' + items.map(duaCard).join('');
+    }).join('');
+  } else {
+    const s = DUA_SECS.filter(x => x.k === duaSec)[0];
+    const items = DUAS.filter(x => x.sec === duaSec);
+    $('#duaList').innerHTML = '<div class="dua-sec-h">' + (s ? s.n : '') + '</div>' + items.map(duaCard).join('');
+  }
+}
+$('#duaTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-sec]');
+  if (!b) return;
+  duaSec = b.dataset.sec;
+  renderDua();
+});
+$('#dhNext').addEventListener('click', () => {
+  const cur = duaToday();
+  S.duaIdx = (cur + 1) % DUAS.length; save();
+  const box = $('#dhTxt').parentElement;
+  box.style.opacity = '0';
+  setTimeout(()=>{ renderDua(); renderHome(); box.style.opacity = '1'; }, 170);
+});
+/* ================= games ================= */
+let rtState = 'idle', rtStart = 0, rtTimer = null;
+function rtReset(){ rtState = 'idle'; clearTimeout(rtTimer); const b = $('#rtBtn'); b.classList.remove('go'); b.textContent = 'اضغط للبدء، وبعدين دوس على الأخضر بأسرع ما يمكن'; }
+function rtArm(){
+  rtReset(); rtState = 'wait'; $('#rtBtn').textContent = 'استنى...'; $('#rtMsg').textContent = 'متضغطش بدري';
+  rtTimer = setTimeout(() => { rtState = 'go'; rtStart = performance.now(); const b = $('#rtBtn'); b.classList.add('go'); b.textContent = 'دوس!'; }, 1100 + Math.random() * 2200);
+}
+$('#rtBtn').addEventListener('click', () => {
+  const b = $('#rtBtn');
+  if (rtState === 'idle' || rtState === 'done'){ rtArm(); return; }
+  if (rtState === 'wait'){ clearTimeout(rtTimer); rtState = 'done'; b.classList.remove('go'); b.textContent = 'بدري! اضغط تاني'; $('#rtMsg').textContent = 'استنى الأخضر الأول'; return; }
+  if (rtState === 'go'){
+    const ms = Math.round(performance.now() - rtStart);
+    rtState = 'done'; b.classList.remove('go'); b.textContent = ms + ' مللي ثانية — اضغط تاني';
+    $('#rtNow').textContent = ms + ' مللي';
+    const best = S.games.rtBest;
+    if (!best || ms < best){ S.games.rtBest = ms; save(); $('#rtMsg').textContent = 'رقم قياسي جديد!'; }
+    else $('#rtMsg').textContent = 'جرّب تكسر رقمك';
+    renderGames();
+  }
+});
+const SYM = ['★','●','▲','■','◆','✚','✦','✱'];
+let memCards = [], memOpen = [], memLock = false, memMoves = 0, memDone = 0;
+function memNew(){
+  const deck = SYM.concat(SYM).sort(() => Math.random() - .5);
+  memCards = deck; memOpen = []; memLock = false; memMoves = 0; memDone = 0;
+  $('#memGrid').innerHTML = deck.map((s,i) => '<button data-i="' + i + '"></button>').join('');
+  $('#memInfo').textContent = '0 حركة';
+  $('#memMsg').textContent = 'اقلب كرتين متشابهين';
+}
+$('#memGrid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || memLock) return;
+  const i = Number(b.dataset.i);
+  if (b.classList.contains('up') || b.classList.contains('done')) return;
+  b.classList.add('up'); b.textContent = memCards[i]; memOpen.push(i);
+  if (memOpen.length === 2){
+    memMoves++; $('#memInfo').textContent = memMoves + ' حركة';
+    const a = memOpen[0], c = memOpen[1];
+    if (memCards[a] === memCards[c]){
+      setTimeout(() => {
+        $$('#memGrid button').forEach(x => { const n = Number(x.dataset.i); if (n === a || n === c) x.classList.add('done'); });
+        memDone += 2; memOpen = [];
+        if (memDone === 16){ $('#memMsg').textContent = 'خلصتها في ' + memMoves + ' حركة. تمام!'; toast('تمام! خلصتها'); confetti(24); }
+      }, 260);
+    } else {
+      memLock = true;
+      setTimeout(() => {
+        $$('#memGrid button').forEach(x => { if (x.classList.contains('up')) { x.classList.remove('up'); x.textContent = ''; } });
+        memOpen = []; memLock = false;
+      }, 700);
+    }
+  }
+});
+$('#memNew').addEventListener('click', memNew);
+let schNext = 1, schT0 = 0, schT = null, schRunning = false;
+function schNew(){
+  clearInterval(schT); schT = null; schRunning = false; schNext = 1;
+  const nums = [1,2,3,4,5,6,7,8,9].sort(() => Math.random() - .5);
+  $('#schGrid').innerHTML = nums.map(n => '<button data-n="' + n + '">' + n + '</button>').join('');
+  $('#schTime').textContent = '٠.٠ ث'; $('#schMsg').textContent = 'دوس ١ ← ٩ بالترتيب';
+}
+$('#schGrid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const n = Number(b.dataset.n);
+  if (!schRunning){ schRunning = true; schT0 = performance.now(); schT = setInterval(() => { $('#schTime').textContent = ((performance.now() - schT0)/1000).toFixed(1) + ' ث'; }, 100); }
+  if (n !== schNext){ $('#schMsg').textContent = 'الرقم اللي بعده ' + schNext + ' مش ' + n; return; }
+  b.classList.add('hit'); schNext++;
+  if (schNext > 9){
+    clearInterval(schT); schRunning = false;
+    const t = ((performance.now() - schT0)/1000).toFixed(1);
+    $('#schTime').textContent = t + ' ث'; $('#schMsg').textContent = 'خلصتها في ' + t + ' ثانية. العب تاني؟';
+    toast('تركيز حلو! ' + t + ' ث');
+  }
+});
+$('#schNew').addEventListener('click', schNew);
+function renderGames(){ $('#rtBest').textContent = S.games.rtBest ? 'أفضل ' + S.games.rtBest + ' مللي' : 'أفضل —'; }
+
+/* ================= study ================= */
+let pomoMode = 'focus', pomoLeft = 25*60, pomoOn = false, pomoT = null;
+function pomoTotal(){ return pomoMode === 'focus' ? 25*60 : 5*60; }
+function pomoPaint(){
+  $('#pomoTime').textContent = pad2(Math.floor(Math.max(0,pomoLeft)/60)) + ':' + pad2(Math.max(0,pomoLeft) % 60);
+  $('#pomoBar').style.width = Math.min(100, (1 - pomoLeft / pomoTotal()) * 100) + '%';
+  $('#pomoBtn').textContent = pomoOn ? 'وقّف' : (pomoMode === 'focus' ? 'ابدأ التركيز' : 'ابدأ البريك');
+  $('#pomoBadge').innerHTML = pomoMode === 'focus' ? '<span dir="ltr">25 / 5</span>' : 'بريك';
+}
+function pomoSet(mode){ pomoMode = mode; pomoLeft = pomoTotal(); pomoOn = false; clearInterval(pomoT); pomoT = null; pomoPaint(); }
+function pomoStart(){
+  pomoOn = true; pomoPaint();
+  clearInterval(pomoT);
+  pomoT = setInterval(() => {
+    pomoLeft--;
+    if (pomoLeft <= 0){
+      clearInterval(pomoT); pomoT = null; pomoOn = false;
+      if (pomoMode === 'focus'){
+        addStudy('بومودورو', 25);
+        $('#pomoMsg').textContent = 'خلصت ٢٥ دقيقة تركيز. خد ٥ دقايق بريك، وبعدها ارجع.';
+        toast('خلصت جلسة! سجّلناها'); confetti(26); buzz([10,50,10]);
+        pomoSet('break');
+      } else {
+        $('#pomoMsg').textContent = 'خلص البريك. يلا جلسة تانية.';
+        toast('البريك خلص');
+        pomoSet('focus');
+      }
+      return;
+    }
+    pomoPaint();
+  }, 1000);
+}
+$('#pomoBtn').addEventListener('click', () => {
+  if (pomoOn){ pomoOn = false; clearInterval(pomoT); pomoT = null; pomoPaint(); return; }
+  pomoStart();
+});
+$('#pomoBreak').addEventListener('click', () => { pomoSet(pomoMode === 'focus' ? 'break' : 'focus'); });
+function addStudy(name, min){
+  const d = TODAY();
+  if (!S.study[d]) S.study[d] = [];
+  S.study[d].push({n: name, m: min, t: Date.now()});
+  save(); renderStudy();
+}
+$('#stAdd').addEventListener('click', () => {
+  const n = ($('#stName').value || '').trim();
+  const m = Number($('#stMin').value || 0);
+  if (!n){ toast('اكتب بتذاكر إيه'); return; }
+  if (!m || m <= 0 || m > 600){ toast('اكتب عدد دقايق صح'); return; }
+  addStudy(n, m); $('#stName').value = ''; $('#stMin').value = ''; toast('اتسجلت');
+});
+function renderStudy(){
+  const d = TODAY();
+  const rows = S.study[d] || [];
+  const tot = rows.reduce((a,r) => a + r.m, 0);
+  $('#stTotal').textContent = tot + ' دقيقة النهاردة';
+  if (!rows.length){
+    $('#stList').innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h7M8 11h7"/></svg>لسه ما سجلتش مذاكرة النهاردة.<br>ابدأ جلسة بومودورو أو أضفها بإيدك.</div>';
+  } else {
+    $('#stList').innerHTML = rows.slice().reverse().map(r => '<div class="log-row"><div><div>' + r.n + '</div><div class="d">' + pad2(new Date(r.t).getHours()) + ':' + pad2(new Date(r.t).getMinutes()) + '</div></div><div style="display:flex;align-items:center;gap:8px"><span style="color:var(--dim)">' + r.m + ' دقيقة</span><button class="del" data-t="' + r.t + '">×</button></div></div>').join('');
+    $$('#stList .del').forEach(b => b.addEventListener('click', () => {
+      S.study[d] = S.study[d].filter(r => r.t !== Number(b.dataset.t)); save(); renderStudy();
+    }));
+  }
+  let week = 0;
+  for (let i = 0; i < 7; i++){ const dd = new Date(); dd.setDate(dd.getDate() - i); const k = iso(dd); (S.study[k] || []).forEach(r => week += r.m); }
+  $('#stWeek').textContent = fmtMin(week);
+}
+
+/* ================= themes ================= */
+const THEMES = {
+  indigo: {n:'نيلي', bg:'#0b0e17', bg2:'#0e121e', card:'#151a28', card2:'#1b2233', line:'#26304a', line2:'#1e2739', inset:'#0e1420',
+    txt:'#e9eef6', soft:'#c9d2ea', dim:'#94a1b8', dim2:'#66748c',
+    acc:'#7d8bff', accBright:'#97a3ff', accDeep:'#5a67d8', accDeeper:'#4954b8', accSoft:'#b3bcff', accTint:'#c6ccff', onAcc:'#080b22',
+    blue:'#e9a15b', blueSoft:'#ffd3a6', gold:'#f5c451', goldSoft:'#f6e3b4', violet:'#b18cff', violetSoft:'#d3c4ff',
+    ok:'#34d399', okTint:'#8ff0cd', bad:'#ff6b6b', badSoft:'#ffb3b3'},
+  amber: {n:'عسلي', bg:'#120f0b', bg2:'#171310', card:'#201a14', card2:'#2a2119', line:'#3a2f24', line2:'#2b2319', inset:'#1a1510',
+    txt:'#f5efe6', soft:'#e3d6c6', dim:'#b9a894', dim2:'#8b7a66',
+    acc:'#e9a15b', accBright:'#f2b478', accDeep:'#c4813f', accDeeper:'#a86b30', accSoft:'#f7cda2', accTint:'#ffd9b5', onAcc:'#1d1105',
+    blue:'#8fb8e8', blueSoft:'#c3dcf7', gold:'#f5c451', goldSoft:'#f6e3b4', violet:'#b18cff', violetSoft:'#d3c4ff',
+    ok:'#3fbf87', okTint:'#9fe8c8', bad:'#ff6b6b', badSoft:'#ffb3b3'},
+  purple: {n:'بنفسجي', bg:'#0e0b15', bg2:'#120f1b', card:'#1a1526', card2:'#221b31', line:'#322846', line2:'#261e37', inset:'#150f20',
+    txt:'#f0ebfa', soft:'#d9cfea', dim:'#a99ec2', dim2:'#7f739a',
+    acc:'#b18cff', accBright:'#c4a6ff', accDeep:'#8b63d9', accDeeper:'#744fc0', accSoft:'#d9c6ff', accTint:'#e4d6ff', onAcc:'#150a2b',
+    blue:'#7fd3d0', blueSoft:'#b9ecea', gold:'#f5c451', goldSoft:'#f6e3b4', violet:'#e0a3ff', violetSoft:'#f0ccff',
+    ok:'#34d399', okTint:'#8ff0cd', bad:'#ff6b6b', badSoft:'#ffb3b3'},
+  slate: {n:'رمادي مزرق', bg:'#0c1117', bg2:'#0f151d', card:'#161d27', card2:'#1d2634', line:'#2a3546', line2:'#212b3a', inset:'#121821',
+    txt:'#e6edf5', soft:'#cbd7e4', dim:'#93a2b5', dim2:'#6a788a',
+    acc:'#7fb3d5', accBright:'#9ccbe8', accDeep:'#4f86a8', accDeeper:'#3f6f8c', accSoft:'#b8dcf2', accTint:'#cbe8fa', onAcc:'#06131c',
+    blue:'#a5b4fc', blueSoft:'#c9d2ff', gold:'#e8c07d', goldSoft:'#f3dbb6', violet:'#c4a7f5', violetSoft:'#ddccfa',
+    ok:'#5fc9a0', okTint:'#a7e6cd', bad:'#ff7a7a', badSoft:'#ffb9b9'}
+};
+function hexRgb(h){
+  const n = parseInt(h.replace('#',''), 16);
+  return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+}
+function applyTheme(name){
+  const key = THEMES[name] ? name : 'indigo';
+  S.theme = key; save();
+  const t = THEMES[key], root = document.documentElement;
+  Object.keys(t).forEach(k => {
+    if (k === 'n') return;
+    const v = t[k];
+    root.style.setProperty('--' + k, v);
+    if (v.charAt(0) === '#') root.style.setProperty('--' + k + '-rgb', hexRgb(v));
+  });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t.bg);
+  $$('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.th === key));
+}
+function themeConfetti(){
+  const t = THEMES[S.theme] || THEMES.indigo;
+  return [t.acc, t.accSoft, t.blue, t.gold, t.violet, t.ok, t.accBright];
+}
+/* ================= coach ================= */
+/* every async coach continuation is bound to the profile it started in */
+let coachToken = 0, coachAbort = null;
+function coachSwitch(){
+  coachToken++;
+  if (coachAbort){ try { coachAbort.abort(); } catch(e){} coachAbort = null; }
+  hideTyping();
+}
+const MOODS = {
+  urge:{e:'🔥', n:'رغبة'}, sad:{e:'😔', n:'مخنوق'}, lonely:{e:'🫂', n:'وحيد'},
+  bored:{e:'😑', n:'زهقان'}, guilty:{e:'😞', n:'تأنيب'}, relapse:{e:'🌧', n:'رجوع'},
+  good:{e:'☀️', n:'تمام'}, tired:{e:'😴', n:'تعبان'}, miss:{e:'💭', n:'مشتاق'},
+  help:{e:'🆘', n:'محتاج مساعدة'}, dua:{e:'🤲', n:'دعاء'}, harm:{e:'⚠️', n:'خطر'},
+  greet:{e:'👋', n:'كلام'}, sleep:{e:'🌙', n:'نوم'}, thanks:{e:'🙏', n:'شكر'},
+  other:{e:'💬', n:'كلام'}
+};
+/* ===== reply generator: banks ===== */
+const G = {};
+G.open = ['خليني أقولك حاجة.','أنا معاك.','تمام، سامعك.','طبيعي اللي انت فيه.','تعالى نبص عليها بهدوء.','حاسس بيك.','يلا نمسكها خطوة خطوة.','الكلام ده مهم.','أنا فاهم.','شكرًا إنك قلت.','ده وقت مهم.','متقلقش، احنا هنا.','يلا بينا.','ماشي، خلينا نكمل.'];
+G.ack = {
+  urge: ['الرغبة دلوقتي قوية، وده مش غريب.','اللي بتحسه جسمك بيطلب مكافأة سريعة، مش حكم عليك.','الرغبة بتيجي في موجات مش خط مستقيم.','كونك قلت إن عندك رغبة ده أصعب خطوة.','انت مش مضطر تقاومها بالعقل طول الوقت.','الرغبة مش بتقول الحقيقة عنك.','ده اختبار دقايق مش اختبار عمر.','جسمك بيتعلم، وده وقت التعلم.'],
+  relapse: ['اللي حصل حصل، ومش محتاج تسمع كلام وحش عليه.','الرجوع جزء من الطريق مش نهايته.','مش أول مرة تتعثر.','انت مش أول واحد ولا آخر واحد.','يوم وحش مش بيمسح اللي قبله.','المهم إنك هنا بتكلمني دلوقتي.','اللي بيفرق إنك مش سايب الموضوع.','ده مش فشل، ده جزء من المحاولة.'],
+  lonely: ['الوحدة تقيلة، ومش غلط إنك تحس بيها.','الوحدة بتكبر الرغبة، وده مش ضعف.','الإحساس ده حقيقي، ومش عيب.','في اللحظات دي الواحد بيدور على أي حاجة تسدّ الفراغ.','مش سهل تقعد مع نفسك وانت لوحدك.','الوحدة ظرف، مش صفة فيك.'],
+  bored: ['الملل أشهر باب للرغبة.','الفراغ أخطر من الرغبة نفسها.','وقت الفراغ هو اللي بيوقع أغلب الناس.','مش محتاج تشغل يومك كله، ١٠ دقايق كفاية.','الدماغ لما تزهق بتدور على أقرب حاجة.'],
+  sad: ['الضيق بيعدّي، حتى لو مش شايف آخر النفق.','مش لازم تشرح ولا تحل حاجة دلوقتي.','اللي حاسس بيه تقيل، ومش هقولك متحسش بيه.','النهاردة محتاج تعدّيه بس.','مش كل يوم لازم يكون كويس.'],
+  guilty: ['الذنب مش دليل إنك وحش.','الكلام اللي بتقوله لنفسك مش الحقيقة.','اللي انت حاسه تقيل، ومفهوم.','انت مش أسوأ من اللي حواليك.','الحكم على نفسك مش هيساعدك تكمّل.'],
+  good: ['ده كلام حلو، وسجّله.','عاش، ده مش صدفة.','حتى لو حاجة صغيرة، يبقى فيه فرق.','اليوم ده ليك.','كمّل كده، مش محتاج تكون كامل.'],
+  miss: ['الشوق إحساس حقيقي، ومش عيب.','الشوق ساعات بيلبس شكل رغبة.','اللي انت فيه مفهوم.','الحنين مش ضعف.'],
+  tired: ['التعب بيضعّف المقاومة أكتر من أي حاجة.','جسمك مش طالب منك بطولة، طالب راحة.','قلة النوم بتزود الرغبة عند أغلب الناس.','وانت تعبان، كل حاجة بتبان أصعب.'],
+  help: ['أنا معاك، وقولي أكتر.','مفيش سؤال غبي هنا.','يلا نفكها مع بعض.','اللي انت محتاجه واضح، وده بداية كويسة.'],
+  dua: ['الدعاء مش رفاهية، ده حاجة تتعلق بيها.','فيه أدعية مخصوصة للحظة دي.','كلمة واحدة تقولها بتفرق.','تقدر تدعي بكلامك انت كمان.'],
+  sleep: ['النوم أهم أداة عندك.','بالليل الدماغ بتدور على أي حاجة تشغلها.','لو نمت بدري، بكرة هيبقى أسهل.'],
+  thanks: ['متشكر ليك انت.','أنا موجود هنا في أي وقت.','ده واجبي، وانت شاطر إنك بتتكلم.'],
+  greet: ['أنا هنا.','يلا نبدأ من اللي انت حاسس بيه.','قولي انت فين دلوقتي وإيه اللي في دماغك.'],
+  other: ['مش متأكد إني فهمت كل حاجة.','قولي أكتر وأنا معاك.','ممكن توضّحلي أكتر؟','أنا مش هسيبك من غير رد.'],
+  harm: ['الكلام ده كبير، وأنا مش بديل عن حد حقيقي.']
+};
+G.mod = {
+  night: ['بالليل بالذات الموضوع بيبقى أصعب، وده مش ضعف فيك.','الوقت متأخر، والرغبة بتبان أقوى في الساعات دي.','السهر لوحده بيزود الرغبة، مش انت اللي وحش.'],
+  morning: ['الصبح عادةً أهدى، فاستغل الوقت ده في حاجة مفيدة.','بداية اليوم فرصة حلوة تحط فيها روتين.'],
+  bed: ['وانت في السرير الموضوع بيبقى أصعب، فقوم من عليه الأول.','السرير للموبايل بيبقى أخطر حاجة، فسيبه بره.'],
+  alone: ['كونك لوحدك بيزود الموضوع، فحاول تكسر الوحدة دي بحاجة صغيرة.','الوحدة ساعات بتخلي الرغبة تبان أكبر من حجمها.'],
+  strong: ['الرغبة القوية بتبلغ قمتها في أول ١٠-٢٠ دقيقة وبعدها تنزل.','لو حاسس إنها قوية أوي، متحاولش تحسمها بالكلام، حرّك جسمك.'],
+  phone: ['والموبايل في إيدك، أي خطة هتتعب. ابعد الموبايل الأول.','أول خطوة دايمًا: الموبايل بعيد.'],
+  slipped: ['بعد الرجوع الذنب بيبقى تقيل، وده اللي بيوقع الناس تاني.','اللي حصل مش بيغيّر إنك لسه بتحاول.'],
+  school: ['لو المذاكرة وراك، ابدأ ٢٥ دقيقة بس وهتحس بفرق.','الواجب اللي مؤجل بيزود الضغط، فخد منه حاجة صغيرة.']
+};
+G.close = {
+  urge: ['تحب تبدأ بإيه؟','أقرب حاجة تعملها دلوقتي إيه؟','تحب نفتح تمرين التنفّس؟','تقدر تستنى ١٠ دقايق معايا؟','قولي حاسس بإيه دلوقتي بالظبط؟','تختار من اللي تحت؟'],
+  relapse: ['تحب نبدأ عدّاد جديد؟','إيه اللي كان مختلف المرة دي؟','عايز تحكي إيه اللي حصل؟','نعمل إيه عشان المرة الجاية تبقى أسهل؟','تحب أدعي معاك؟'],
+  lonely: ['ينفع تكلم حد دلوقتي؟','مين أقرب حد ليك دلوقتي؟','تحب نعمل إيه عشان تكسر الوحدة دي؟','تحب تحكي أكتر؟'],
+  bored: ['تحب تبدأ بإيه؟','نلعب جولة؟','نذاكر ٢٥ دقيقة؟','اختار حاجة من اللي تحت.'],
+  sad: ['تحب تحكي؟','تحب نتنفّس شوية؟','محتاج حاجة معينة دلوقتي؟','تحب تقعد ساكت دقيقة؟'],
+  guilty: ['تحب تعمل إيه يخفف عنك؟','تحب أدعي معاك؟','تقدر تسامح نفسك شوية؟','نبدأ بحاجة صغيرة؟'],
+  good: ['هتعمل إيه تستغل بيه اليوم ده؟','تحب تسجل الإنجاز؟','نكمل على نفس الروتين؟','تحب تبدأ إيه دلوقتي؟'],
+  miss: ['الشوق ده لمين أو لإيه؟','تحب تحكي عنه؟','تحب نعمل إيه دلوقتي؟'],
+  tired: ['ينفع تنام بدري؟','تحب تعمل إيه يريّحك؟','محتاج حاجة معينة؟'],
+  help: ['قولي أكتر.','تحب نبدأ منين؟','إيه أهم حاجة دلوقتي؟','تحب أختارلك حاجة؟'],
+  dua: ['تحب أقولك دعاء؟','تحب تفتح صفحة الأدعية؟','تحب أدعي معاك؟'],
+  sleep: ['تحب تجهز نفسك للنوم إزاي؟','تحب نعمل روتين بسيط؟','تقدر تسيب الموبايل دلوقتي؟'],
+  thanks: ['تحب نكمل بإيه؟','عامل ايه دلوقتي؟'],
+  greet: ['عامل ايه النهاردة؟','إيه اللي في دماغك؟','حاسس بإيه دلوقتي؟'],
+  other: ['تحب نبدأ منين؟','اختار من اللي تحت.','قولي كلمة عن اللي حاسس بيه.'],
+  harm: ['كلم حد من أهلك أو دكتور حالًا.']
+};
+G.fact = {
+  urge: ['«لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ» كلمة صغيرة وبتفرق.','الرغبة موجة: بتعلى، بتوصل قمتها، وبعدها بتنزل لوحدها.','أول ١٠ دقايق هي الأصعب، وبعدها الموضوع بيهدى.','الجسم بيطلب مكافأة سريعة، وده مش اختيار واعي منه.','«رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ» دعاء قصير تقوله دلوقتي.','الحركة بتغيّر كيمياء الجسم، و٢٠ ثانية حركة بيفرقوا.','كل مرة تستنى، الدماغ بتتعلم إن الموجة بتعدّي.','«اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى» من أنفع الأدعية هنا.'],
+  relapse: ['«رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ».','الذنب بعد الرجوع طبيعي، ومش مقياس لقيمتك.','اللي بيوقّف الناس مش الرجوع، ده الاستسلام بعده.','العدّاد أداة تشجيع، مش محكمة.','سجّل اللي حصل بدل ما تنساه، ده اللي بيمنع التكرار.','«اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا» دعاء مناسب دلوقتي.','المحاولة اللي بعد الرجوع غالبًا بتطول أكتر من الأولى.','يوم واحد مش بيحدد حاجة، بس اللي بعده بيفرق.'],
+  lonely: ['«رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ» دعاء لمستقبل فيه ناس حواليك.','الوحدة بتبان أكبر بالليل.','حتى رسالة قصيرة لحد بتكسر الحلقة.','الوحدة مش حكم عليك، هي ظرف بيتغير.','«اللَّهُمَّ أَنِسْ وَحْدَتِي» تقدر تدعي بكلامك انت.','الناس مش هتحس بيك لو مسمعتهمش صوتك.'],
+  bored: ['الفراغ بيخلي الدماغ تدور على أقرب مكافأة.','١٠ دقايق نشاط بيكسروا ساعة ملل.','الملل مش راحة، هو طاقة مش متوجهة.','«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ» تقولها وانت بتبدأ حاجة.','أي حاجة تستخدم إيدك بتوقف التفكير الدائر.'],
+  sad: ['«لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ».','الضيق بيعدّي، والجسم بيهدى مع النفس البطيء.','الكلام عن الإحساس بيخففه.','«رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي».','النوم والحركة بيأثروا على المزاج أكتر مما نتخيل.','مش مطلوب منك تكون كويس طول الوقت.'],
+  guilty: ['«اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ».','الذنب بيدفعك للرجوع، مش للتحسن، لو سيبته يكبر.','انت مش أفكارك.','اللي بيحاسب نفسه بقسوة بيكمل بنفس الطريقة غالبًا.','«وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ».'],
+  good: ['«اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ».','النجاح الصغير المتكرر أقوى من البطولة مرة واحدة.','اليوم الحلو فرصة تثبّت الروتين.','اكتب اللي ساعدك النهاردة عشان تفتكره.','الشكر بيحافظ على اللي انت فيه.'],
+  miss: ['الشوق بيخف لما تسميه باسمه.','الحنين مش دليل إنك لازم ترجع لحاجة قديمة.','الشوق بيتحول لرغبة لو سيبته من غير اسم.','«اللَّهُمَّ أَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ».'],
+  tired: ['قلة النوم من أقوى محفزات الرغبة.','٢٠ دقيقة نوم زيادة بتفرق في المزاج.','الموبايل في السرير بيأخر النوم ويزود الرغبة.','«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ».','جسمك محتاج راحة، مش محتاج لوم.'],
+  help: ['مفيش حاجة اسمها لازم أتصرف لوحدي.','طلب المساعدة مش ضعف.','اللي بتقوله هنا بيفضل على تليفونك.','أي خطوة صغيرة أحسن من الانتظار.'],
+  dua: ['فيه ٣٧ دعاء في صفحة الأدعية مقسمين على أقسام.','«اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ».','الدعاء مع الخطوة العملية بيفرقوا مع بعض.','«يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ».'],
+  sleep: ['«بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا» تقولها قبل النوم.','الشاشة قبل النوم بتأخر النوم ساعة تقريبًا.','روتين ثابت بيساعد الجسم ينام أسرع.','الموبايل بره السرير أهم عادة في الموضوع ده.'],
+  thanks: ['أنا موجود هنا.','كمّل وانت مطمّن.','أي وقت ترجع، هتلاقيني.'],
+  greet: ['أنا هنا.','خد وقتك.','الكلام بينا بيفضل على تليفونك.'],
+  other: ['ممكن توضّح أكتر؟','أنا سامعك.','قولي زي ما تحب.'],
+  harm: ['لو في خطر على نفسك، كلم حد من أهلك أو دكتور حالًا.']
+};
+G.steps = {
+  urge: ['قوم من مكانك وغيّر الأوضة.','اشرب كوباية مية كاملة وانت واقف.','اغسل وشك بمية ساقعة.','افتح تمرين التنفّس واعمل ٣ دورات.','اضغط عدّاد الاستنى ١٠ دقايق واقعد تستنى.','سيب الموبايل على التسريحة وارجع بعد ٥ دقايق.','اعمل ٢٠ ضغط دلوقتي.','اعمل ٣٠ سكوات.','اطلع بره البيت ١٠ دقايق.','اتوضى وصلّي ركعتين.','اقعد على الأرض وخد ١٠ نفس بطيء.','اكتب في الملاحظات ٣ حاجات حاسس بيها.','افتح لعبة أرقام مرتّبة والعب جولة.','حط إيدك تحت مية ساقعة ٣٠ ثانية.','افتح الأدعية واقرا دعاء واحد بصوت واطي.','غيّر هدومك واغتسل.','كلم حد من أهلك واقف دقيقتين.','اقفل التطبيق اللي في إيدك حالًا.','امشي في الأوضة ٢٠ خطوة.','اشرب حاجة سخنة بهدوء.','افتح بومودورو ١٠ دقايق وذاكر حاجة صغيرة.','اكتب على ورقة: أنا مش مضطر أرد على الفكرة دي.','اقعد جنب الشباك وخد نفس عميق.','سمّي الرغبة بكلمة واحدة وكرّرها لحد ما تخف.'],
+  night: ['اقفل النور واقفل الشاشة.','سيب الموبايل في أوضة تانية.','اشرب مية ونام على وشك.','اقفل البلوتوث والواي فاي وانت نايم.','اقرا آية الكرسي.','قول أذكار النوم بهدوء.','قوم من السرير واقعد على الأرض دقيقة.','افتح النور دقيقة واقرا حاجة.','اغسل سنانك بمية ساقعة.','اقفل التطبيقات اللي فيها صور.','حط الموبايل على الشاحن بعيد عنك.','خد دش دافي قصير.','اكتب ٣ حاجات ناوي تعملها بكرة.','خلّي أوضة نومك مظلمة وباردة.','اسمع حاجة هادية من غير شاشة.','قول لنفسك: النوم أهم من اللي في إيدي.','اقعد على السرير من غير موبايل ٣ دقايق.','عدّ من ١٠٠ لـ ١ بهدوء.','تنفّس ٤ ثواني شهيق و٦ زفير.','حط المنبّه وقفل الموبايل خلاص.','لو صحيت وسط الليل، قوم اشرب مية وارجع.','متفتحش أي إشعارات لحد الصبح.','نام على جنبك بعيد عن الشاشة.','قول دعاء قبل النوم وانت مركز فيه.'],
+  alone: ['ابعت رسالة لحد بتحبه.','كلم صاحبك صوتيًا دقيقتين.','اقعد في مكان فيه ناس شوية.','اطلع على البلكونة وشوف الشارع.','اعمل حاجة تسلّم عليها حد بعدين.','اكتب رسالة لحد مش هتبعتها.','اسأل حد من أهلك لو محتاج حاجة.','اقعد معاهم في الأوضة وانت ساكت.','اعمل شاي واعزم حد عليه.','انزل اشتري حاجة صغيرة من تحت البيت.','ادخل جروب أو مجتمع بتحبه.','علّق على بوست لحد بتحبه.','اتصل بحد بقالك فترة مكلمتوش.','اقعد في كافيه أو مكان عام شوية.','اتمشى ١٠ دقايق في الشارع.','اعمل حاجة لوالدتك أو والدك.','افتح لعبة أونلاين بسيطة.','ذاكر مع حد من أصحابك.','اسأل صاحبك عامل ايه.','اكتب ٣ أسماء ناس بتحبهم.','اقعد في نور الشمس لو موجود.','ادعي لنفسك ولحد بتحبه.','اعمل قايمة ناس تتكلم معاهم لما تحس بوحدة.','امشي لحد المحل وارجع.'],
+  bored: ['افتح لعبة سرعة الرد.','العب لعبة الذاكرة جولة.','ذاكر ٢٥ دقيقة بومودورو.','اقرا ٣ صفحات من كتاب.','اتفرج على فيديو تعليمي قصير.','اتعلم حاجة جديدة في الكود ١٥ دقيقة.','رتّب درج أو مكتب.','امشي ٢٠ دقيقة.','اعمل تمرين ١٠ دقايق.','اكتب فكرة فيديو جديدة.','اعمل قايمة أهداف الأسبوع.','اطبخ حاجة بسيطة.','كلم صاحبك واتفقوا على حاجة.','اطلع مشي لغاية آخر الشارع.','اسمع بودكاست ١٥ دقيقة.','ارسم أو اكتب حاجة على ورقة.','صلّي في وقتها.','رتّب صورك على الموبايل.','اتعلم ١٠ كلمات إنجليزي جديدة.','اعمل تمرين تنفّس دورة واحدة.','شوف حاجة تضحك من غير سوشيال.','خطط لليوم اللي بعده.','اعمل حاجة صغيرة تساعد حد.','اقفل الموبايل ١٠ دقايق واقعد ساكت.']
+};
+G.steps.phone = ['حط الموبايل وشه على الترابيزة.','اقفل الشاشة ٦٠ ثانية.','اخرج من التطبيق اللي انت فيه.','امسح التطبيق اللي بيفتح الباب ده.','شيل المتصفح من الشاشة الرئيسية.','فعّل وضع الطيران ١٠ دقايق.','اقفل الإشعارات كلها.','حط الموبايل في أوضة تانية.','اقفل البيانات مؤقتًا.','افتح تطبيق المذاكرة بدل السوشيال.','غيّر كلمة السر لموقع مش محتاجه.','حط الموبايل على وضع مش سهل تفتحه.','امسح آخر بحث مش عايزه.','امسح الكاش والمتصفح.','فعّل الوضع الليلي وقلل السطوع.','اقفل التطبيق من قايمة التطبيقات.','حط مؤقت ٥ دقايق ومتلمسش الموبايل.','سيب الموبايل في الدرج.','امشي والموبايل في الجيب مقفول.','اشحن الموبايل بره الأوضة.','اقفل الحساب اللي بتضيع فيه وقت.','حط صورة تذكير على الشاشة الرئيسية.','افتح الملاحظات واكتب بدل ما تتصفح.','اقفل الشاشة وعدّ ٣٠ نفس.'];
+G.steps.sleep = ['اقفل الشاشة وارتاح في الضلمة.','تنفّس ٤ شهيق و٧ احبس و٨ زفير.','اشرب لبن دافي أو مية.','اقفل النور واقعد ساكت ٥ دقايق.','اقرا أذكار النوم.','حط المنبّه وسيب الموبايل.','اقفل كل الإشعارات للصبح.','اكتب اللي في دماغك على ورقة.','اقعد على السرير من غير شاشة.','عدّ تنازلي من ٥٠.','غيّر الوضعية ونام على جنبك.','افتح الشباك شوية.','اسمع قرآن بصوت واطي.','اقفل أي فيديو شغال.','خد دش دافي قبل النوم.','ابعد عن القهوة بعد العصر.','حط روتين نوم ثابت من بكرة.','خلّي المنبّه بصوت عادي.','استنى ١٠ دقايق من غير موبايل.','قول: النوم أهم من أي حاجة في إيدي.','حط الموبايل بره أوضة النوم.','قوم اشرب مية وارجع نام.','اقفل دماغك بجملة واحدة: بكرة له وقته.','خد نفس عميق ١٠ مرات بهدوء.'];
+G.steps.stress = ['خد ١٠ نفس بطيء.','اكتب اللي مضايقك في ٣ سطور.','قسّم اللي مضايقك لحاجة واحدة تعملها.','اطلع مشي ١٠ دقايق.','اشرب مية واغسل وشك.','اقفل الشاشة ٥ دقايق.','صلّي ركعتين أو اقعد ساكت.','كلم حد تثق فيه.','افتح تمرين التنفّس دورة.','اعمل حاجة صغيرة تخلصها دلوقتي.','رتّب مكانك ٥ دقايق.','اسمع حاجة هادية.','اكتب ٣ حاجات ماشية كويس.','اقعد في مكان هادي لو ينفع.','متخدش قرار كبير وانت متوتر.','حط خطة للنهاردة بس.','قلل القهوة النهاردة.','نام بدري لو ينفع.','اعمل تمرين شد وإرخاء للعضلات.','اكتب حاجة واحدة هتعملها بكرة.','اقفل التطبيقات اللي بتزود التوتر.','اطلب مساعدة في حاجة واحدة.','اعمل حاجة لطيفة لنفسك.','قول لنفسك: مش محتاج أحل كل حاجة دلوقتي.'];
+G.steps.relapse = ['اغتسل وغيّر هدومك.','افتح التطبيق وابدأ عدّاد جديد.','سجّل المحاولة في تقدّمي.','اكتب إيه اللي كان مختلف المرة دي.','اشرب مية واقعد دقيقة.','صلّي ركعتين أو استغفر.','كلم حد تثق فيه.','اقفل الحاجة اللي فتحت الباب.','امشي ١٥ دقيقة بره.','نام بدري النهاردة.','اكتب ٣ حاجات هتعملها بكرة.','سامح نفسك بصوت واطي.','متبصش للسجل القديم أكتر من مرة.','امسح آخر حاجة اتفرجت عليها.','حط خطة لوقت الفراغ.','ابدأ يومك من جديد من دلوقتي.','اعمل حاجة صغيرة تخلصها.','كلم صاحبك عن حاجة عادية.','اكتب رسالة لنفسك بعد شهر.','اقرا دعاء التوبة مرة.','متخليش اليوم ده يبقى كله أسود.','اعمل حاجة حلوة لنفسك النهاردة.','حط منبّه بدري بكرة.','افتح بومودورو وذاكر نص ساعة.'];
+G.steps.good = ['اكتب إنجازك في الملاحظات.','اعمل حاجة كنت مؤجلها.','ذاكر ٢٥ دقيقة وانت مبسوط.','كافئ نفسك بحاجة صغيرة.','كلم حد يفرح لك.','راجع إيه اللي ساعدك النهاردة.','حط خطة لوقت الفراغ بكرة.','اقرا دعاء الشكر.','اعمل تمرين ١٥ دقيقة.','ساعد حد في حاجة صغيرة.','نام بدري وانت مبسوط.','اكتب ٣ حاجات نجحت فيها الأسبوع ده.','احتفظ بالروتين اللي ماشي.','امسح حاجة قديمة كنت خايف منها.','اعمل جلسة مذاكرة تانية.','افتح تقويمك وشوف تقدمك.','ابعت رسالة تشجيع لحد.','جهّز بكرة من دلوقتي.','اعمل حاجة بتحبها ٣٠ دقيقة.','سجّل مزاجك في المدرب.','حط هدف صغير للأسبوع الجاي.','متغيرش روتينك وانت مبسوط.','اقرا دعاء بصوت هادي.','قول لنفسك: أنا بعمل حاجة صح.'];
+G.stepFor = {
+  urge:['urge','night','phone','stress'],
+  relapse:['relapse','night','stress'],
+  lonely:['alone','night'],
+  bored:['bored','phone'],
+  sad:['stress','alone','sleep'],
+  guilty:['relapse','urge'],
+  good:['good'],
+  miss:['alone','urge'],
+  tired:['sleep','night'],
+  help:['urge','stress','bored'],
+  dua:['urge'],
+  sleep:['sleep','night'],
+  thanks:['good'],
+  greet:['urge','bored'],
+  other:['urge','bored','alone'],
+  harm:['relapse']
+};
+G.extraTail = ['خد وقتك.','أنا هنا.','خطوة واحدة كفاية.','متستعجلش.','كلامك مفهوم.','يلا نجرب.','لو محتاج ترجعلي، أنا موجود.','متنساش تشرب مية.','اهتم بنفسك شوية.','الليل بيفرق كتير.','انت أقرب للتحسن مما تتخيل.'];
+
+const CINT = [
+  {k:'harm', keys:['انتحر','انتحار','اقتل نفسي','اؤذي نفسي','اذي نفسي','مش عايز اعيش','عايز اموت','افضل اموت','خلاص مش قادر اكمل','هاذي نفسي']},
+  {k:'relapse', keys:['رجعت','وقعت','عملتها','غلطت','انتكست','كسرت','مكملتش','ضعفت','فشلت','غلبني','بوظت','رجع تاني','خربتها']},
+  {k:'urge', keys:['رغبه','شهوه','هيجان','مولع','مش قادر اقاوم','هقع','عايز اعملها','افلام','اباحي','بورن','سكس','مثير','شدني','مشدود','شهواني','حاسس اني هضعف','مش قادر ابطل','نفسي بتشدني','رغبه قويه','محتاج افرغ']},
+  {k:'guilty', keys:['ذنب','عيب','قرف','وسخ','بشع','حرام','خجل','بتوب','مقرف','كره نفسي','اكره نفسي','حاسس اني وحش']},
+  {k:'sad', keys:['مخنوق','حزين','زعلان','مكتئب','مضايق','تعبان نفسيا','هم','ضيق','بكيت','ببكي','مش طايق','قلبي تعبان','حاسس بضيق']},
+  {k:'tired', keys:['تعبان','مرهق','مش نايم','سهران','ارهاق','مفيش طاقه','نعسان','مجهد','مش قادر اقوم']},
+  {k:'lonely', keys:['وحيد','وحده','لوحدي','مفيش حد','محدش','مش لاقي حد','محتاج حد']},
+  {k:'bored', keys:['ملل','زهق','زهقان','ممل','فاضي','وقت فراغ','مفيش حاجه اعملها','مش عارف اعمل ايه']},
+  {k:'miss', keys:['مشتاق','شوق','افتقد','وحشتني']},
+  {k:'good', keys:['تمام','كويس','الحمد لله','مبسوط','فخور','عديت','نجحت','كملت','فرحان','بقيت احسن','اتحسنت']},
+  {k:'help', keys:['ساعدني','مساعده','محتاج مساعده','عايز حل','اعمل ايه','ازاي','نصيحه','مش عارف','ايه الحل','قولي']},
+  {k:'dua', keys:['دعاء','ادعيه','ادعي لي','دعوه','عايز دعاء']},
+  {k:'sleep', keys:['مش قادر انام','انام','السهر','نوم']},
+  {k:'thanks', keys:['شكرا','متشكر','تسلم','ربنا يكرمك']},
+  {k:'greet', keys:['سلام','السلام عليكم','ازيك','هاي','اهلا','صباح','مساء','ايه الاخبار','عامل ايه']}
+];
+const CREPLY = {
+  urge: [
+    'الرغبة دي موجة، مش أمر. بتعلى، توصل قمتها، وبعدها تنزل لوحدها. مش لازم تعمل حاجة دلوقتي غير إنك تستنى شوية.',
+    'قوم من مكانك الأول. غيّر الأوضة، اشرب مية، وابعد عن الموبايل دقيقتين. الجسم لما يتحرك الموجة بتضعف.',
+    'مش مطلوب منك تقاوم بالعقل طول الوقت. سيب الجسم يعمل حاجة تانية: ٢٠ نفس بطيء، أو ٢٠ ضغط، أو دش بمية ساقعة.',
+    'الرغبة مش بتقول الحقيقة عنك، هي بس بتطلب مكافأة سريعة. استنى ١٠ دقايق وانت هتشوف بنفسك.',
+    'ما تحاولش تمنع الفكرة، سيبها تعدّي وانت بتعمل حاجة تانية. انت مش مجبر ترد على كل فكرة بتيجي.'
+  ],
+  relapse: [
+    'مش هقولك حاجة وحشة، ومش محتاج تقولها لنفسك كمان. اللي حصل حصل، والمهم إنك هنا بتكلمني.',
+    'الرجوع جزء من الطريق مش نهايته. اللي بيوقّف الناس فعلًا إنهم يسيبوا كل حاجة بعد أول مرة، وانت مش هتعمل كده.',
+    'يوم وحش مش بيمسح اللي قبله. ابدأ من النهاردة، وده كفاية للنهاردة.',
+    'تعالى نعمل حاجة صغيرة: نفتح عدّاد جديد، وبعدها نفكر إيه اللي كان مختلف المرة دي.',
+    'مش أول مرة تتعثر، ومش آخر مرة تقوم. قوم.'
+  ],
+  lonely: [
+    'الوحدة تقيلة، ومش غلط إنك تحس بيها. في اللحظات دي الواحد بيدور على أي حاجة تسدّ الفراغ، والرغبة بتبان أكبر من حجمها.',
+    'لو ينفع تبعت رسالة لحد بتحبه دلوقتي، اعملها. حتى "عامل ايه" بتفرق.',
+    'الوحدة مش عيب فيك، هي ظرف. والظرف بيتغير، خصوصًا لو عملت خطوة صغيرة ناحية حد.'
+  ],
+  bored: [
+    'الملل أشهر باب للرغبة. مش محتاج تشغل يومك كله، محتاج ١٠ دقايق حاجة تستخدم إيدك أو دماغك.',
+    'قوم اتحرك دقيقتين: اطلع من الأوضة، اشرب مية، ارجع. لو لسه فاضي، افتح لعبة أو بومودورو صغير.',
+    'الفراغ مش راحة. اختار حاجة واحدة من البدائل وخلّصها، وبعدها شوف حاسس بإيه.'
+  ],
+  sad: [
+    'مخنوق؟ خد نفس. مش لازم تشرح ولا تحل حاجة دلوقتي.',
+    'الضيق بيعدّي، حتى لو مش شايف آخر النفق دلوقتي. انت عدّيت أيام زي دي قبل كده.',
+    'لو تحب تحكي، احكي وأنا سامع. لو مش قادر، اقعد دقيقة ساكت وخد نفس بطيء. الاتنين تمام.',
+    'مش كل يوم لازم يكون كويس. النهاردة محتاج تعدّيه بس.'
+  ],
+  guilty: [
+    'الذنب مش دليل إنك وحش، هو دليل إن في حاجة جواك عايزة الأفضل. بس متخليهوش يحكم عليك.',
+    'الكلام اللي بتقوله لنفسك ده مش الحقيقة، ده صوت اتعلمته من بره. انت مش الكلام ده.',
+    'بدل ما تحاسب نفسك، اعمل حاجة صغيرة تقوّيك: اغتسل، صلّي ركعتين، أو ابدأ جلسة مذاكرة ٢٥ دقيقة.',
+    'اللي حاسس بيه تقيل، ومش هقولك متحسش بيه. بس متخليش الإحساس ده يبقى هو اللي يقولك انت مين.'
+  ],
+  good: [
+    'ده كلام حلو. سجّلها في دماغك: النهاردة كنت انت اللي اخترت.',
+    'عاش. حتى لو حاجة صغيرة وعدّت، يبقى فيه فرق فعلًا.',
+    'استغل المزاج الحلو: اعمل حاجة واحدة كنت مؤجلها. الطاقة دي مش بتفضل كتير.',
+    'كمّل كده. مش محتاج تكون كامل، محتاج تفضل ماشي.'
+  ],
+  miss: [
+    'الشوق إحساس حقيقي ومش عيب. بس خد بالك: الشوق ساعات بيلبس شكل رغبة، وأصله بيبقى وحدة أو حاجة ناقصة.',
+    'لو الشوق لشخص، مفيش حاجة غلط فيه. المهم متخليهوش يودّيك لمكان انت مش عايزه.',
+    'اسأل نفسك: أنا مشتاق لمين أو لإيه بالظبط؟ الإجابة بتوضّح كتير.'
+  ],
+  tired: [
+    'التعب بيضعّف المقاومة أكتر من أي حاجة. لو ينفع تنام بدري النهاردة، ده أهم حاجة تعملها.',
+    'جسمك مش طالب منك بطولة، طالب راحة. سيب الموبايل بره السرير ونام.',
+    'لو مش قادر تنام، خد دش دافي واقعد دقيقة من غير شاشة. وابعد عن أي حاجة تفتح الباب للرغبة.'
+  ],
+  help: [
+    'أنا معاك. قولي أكتر: انت دلوقتي فين، وإيه اللي مضايقك؟',
+    'عايز مساعدة في إيه بالظبط: الرغبة نفسها، ولا الوحدة اللي حواليها، ولا المذاكرة؟',
+    'مفيش سؤال غبي هنا. اسأل زي ما انت عايز.'
+  ],
+  dua: [
+    'فيه أدعية مخصوصة للحظة دي في صفحة الأدعية. تحب أقولك واحد قصير دلوقتي؟',
+    'أقرب دعاء للي انت فيه: "اللهم إني أسألك الهدى والتقى والعفاف والغنى". قصير وتقدر تقوله دلوقتي.',
+    'قول: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين". وادعي بكلامك انت كمان، ده أقرب.'
+  ],
+  sleep: [
+    'النوم أهم أداة عندك. سيب الموبايل بره السرير، وده لوحده بيقلل الرغبة بالليل.',
+    'لو الرغبة لسه موجودة وانت في السرير، استنى ١٠ دقايق من غير موبايل. الموجة بتنزل وانت ساكت.'
+  ],
+  thanks: [
+    'متشكر ليك انت. أنا موجود هنا في أي وقت.',
+    'ربنا يكرمك. كمّل وأنا معاك.'
+  ],
+  greet: [
+    'أنا هنا. قولي انت عامل ايه، وإيه اللي في دماغك دلوقتي.',
+    'أهلًا بيك. ابدأ من اللي انت حاسس بيه دلوقتي، وأنا أكمّل معاك.'
+  ],
+  harm: [
+    'الكلام ده كبير، وأنا مش بديل عن حد حقيقي. لو في خطر على نفسك، كلم حد من أهلك أو دكتور حالًا. انت مش لوحدك، وده مش ضعف.'
+  ],
+  other: [
+    'مش متأكد إني فهمت. قولي أكتر: حاسس بإيه دلوقتي؟ رغبة، ضيق، ملل، ولا حاجة تانية؟',
+    'قولي كلمة أو اتنين عن اللي في دماغك وأنا أكمّل معاك.',
+    'أنا مش هسيبك من غير رد. لو مش عارف تبدأ، اختار من اللي تحت.'
+  ]
+};
+const CCHIPS = {
+  checkin: [{t:'مشتاق'},{t:'تعبان'},{t:'مخنوق'},{t:'تمام'},{t:'عندي رغبة دلوقتي'}],
+  urge: [{t:'تمرين تنفّس', a:'breath'},{t:'استنى ١٠ دقايق', a:'delay'},{t:'دعاء للحظة دي', a:'dua'},{t:'حاجة أعملها', a:'now'}],
+  relapse: [{t:'ابدأ العدّ من جديد', a:'reset'},{t:'إيه اللي حصل؟', a:'why'},{t:'عايز أدعي', a:'dua'}],
+  lonely: [{t:'حاجة أعملها دلوقتي', a:'now'},{t:'عايز أدعي', a:'dua'},{t:'عندي رغبة دلوقتي'}],
+  bored: [{t:'افتح لعبة', a:'game'},{t:'بومودورو ٢٥ دقيقة', a:'pomo'},{t:'حاجة أعملها', a:'now'}],
+  sad: [{t:'تمرين تنفّس', a:'breath'},{t:'عايز أدعي', a:'dua'},{t:'عايز أحكي'},{t:'عندي رغبة دلوقتي'}],
+  guilty: [{t:'عايز أدعي', a:'dua'},{t:'حاجة أعملها', a:'now'},{t:'تمام'}],
+  good: [{t:'بومودورو ٢٥ دقيقة', a:'pomo'},{t:'عايز أدعي', a:'dua'},{t:'شوف تقدّمي', a:'prog'}],
+  miss: [{t:'عندي رغبة دلوقتي'},{t:'مخنوق'},{t:'حاجة أعملها', a:'now'}],
+  tired: [{t:'تمرين تنفّس', a:'breath'},{t:'بومودورو ٢٥ دقيقة', a:'pomo'},{t:'مخنوق'}],
+  help: [{t:'عندي رغبة دلوقتي'},{t:'مخنوق'},{t:'زهقان'},{t:'تمام'}],
+  dua: [{t:'افتح الأدعية', a:'duas'},{t:'دعاء تاني', a:'dua'},{t:'عندي رغبة دلوقتي'}],
+  sleep: [{t:'استنى ١٠ دقايق', a:'delay'},{t:'تمرين تنفّس', a:'breath'},{t:'عايز أدعي', a:'dua'}],
+  greet: [{t:'مشتاق'},{t:'تعبان'},{t:'مخنوق'},{t:'تمام'},{t:'عندي رغبة دلوقتي'}],
+  thanks: [{t:'تمام'},{t:'عندي رغبة دلوقتي'}],
+  harm: [{t:'مخنوق'},{t:'عايز أدعي', a:'dua'}],
+  other: [{t:'عندي رغبة دلوقتي'},{t:'مخنوق'},{t:'زهقان'},{t:'تمام'}]
+};
+const COACH_API = 'https://text.pollinations.ai/openai';
+const COACH_SYS = 'انت مدرب مصري ودود بيساعد شاب على التحكم في نفسه: الرغبة، الاستمناء، الإباحية، والمذاكرة. اتكلم بالمصري وبطريقة دافية ومن غير حكم. قواعد صارمة: متكسفوش ومتحقّرش بيه ومتقولش عليه كلام وحش. متقولش إن ميوله مرض أو عيب أو حاجة لازم تتعالج، ومتقترحش أي حاجة عن تغيير ميوله. مفيش تشخيص طبي ولا كلام طبي. ردودك قصيرة: ٢-٤ جمل. دايمًا اختم بخطوة صغيرة يعملها دلوقتي أو بسؤال. لو قال إنه في خطر على نفسه أو بيفكر يؤذي نفسه، رد بتعاطف وقوله يكلم حد من أهله أو دكتور أو الطوارئ حالًا، وبلاش تكمّل تدريب في الرسالة دي.';
+const pickIdx = {};
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function moodDay(d){
+  if (d === TODAY()) return 'النهاردة';
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if (d === iso(y)) return 'امبارح';
+  const p = parseISO(d);
+  return AR_DAYS[p.getDay()] || '';
+}
+function normAr(s){
+  return (s || '').toString()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^\u0621-\u064A0-9a-zA-Z ]/g, ' ')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function pick(arr, key){
+  if (!arr || !arr.length) return '';
+  if (arr.length === 1) return arr[0];
+  let i = Math.floor(Math.random() * arr.length);
+  if (pickIdx[key] === i) i = (i + 1) % arr.length;
+  pickIdx[key] = i;
+  return arr[i];
+}
+function detectIntent(text){
+  const n = normAr(text);
+  if (!n) return null;
+  let best = null, bestScore = 0;
+  CINT.forEach(g => {
+    let s = 0;
+    g.keys.forEach(k => {
+      const kk = normAr(k);
+      if (kk && n.indexOf(kk) >= 0) s += (kk.length >= 7 ? 2 : 1);
+    });
+    if (s > bestScore){ bestScore = s; best = g.k; }
+  });
+  return best;
+}
+function coachInit(){
+  if (!S.coach || typeof S.coach !== 'object') S.coach = {};
+  const c = S.coach;
+  if (!Array.isArray(c.msgs)) c.msgs = [];
+  if (!Array.isArray(c.moods)) c.moods = [];
+  if (!Array.isArray(c.chips)) c.chips = [];
+  if (!Array.isArray(c.used)) c.used = [];
+  if (typeof c.genCount !== 'number') c.genCount = 0;
+  if (c.mode !== 'on') c.mode = 'off';
+  if (typeof c.lastAt !== 'number') c.lastAt = 0;
+  if (!c.lastIntent) c.lastIntent = null;
+}
+function cPush(role, text){
+  S.coach.msgs.push({r: role, t: text});
+  if (S.coach.msgs.length > 80) S.coach.msgs = S.coach.msgs.slice(-80);
+  S.coach.lastAt = Date.now();
+  save();
+}
+function showTyping(){
+  const box = $('#chatBox');
+  if (!box || box.querySelector('.typing')) return;
+  const d = document.createElement('div');
+  d.className = 'typing';
+  d.innerHTML = '<i></i><i></i><i></i>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+function hideTyping(){
+  const t = $('#chatBox') ? $('#chatBox').querySelector('.typing') : null;
+  if (t) t.remove();
+}
+function renderChips(){
+  const w = $('#chatChips');
+  if (!w) return;
+  const chips = S.coach.chips || [];
+  w.innerHTML = chips.map((c, i) => '<button data-i="' + i + '"' + (c.a ? ' class="act"' : '') + '>' + esc(c.t) + '</button>').join('');
+}
+function renderMoods(){
+  const el = $('#moodStrip');
+  if (!el) return;
+  const map = {};
+  (S.coach.moods || []).forEach(m => { map[m.d] = m.k; });
+  let h = '';
+  for (let i = 6; i >= 0; i--){
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = map[iso(d)];
+    const m = k ? MOODS[k] : null;
+    const dayName = i === 0 ? 'النهاردة' : (AR_DAYS[d.getDay()] || '').replace('ال', '');
+    h += '<div class="mood"><b>' + (m ? m.e : '·') + '</b><span>' + dayName + '</span></div>';
+  }
+  el.innerHTML = h;
+}
+function coachModeUI(){
+  if (!$('#coachMode')) return;
+  const on = S.coach.mode === 'on';
+  $$('#coachMode button').forEach(b => b.classList.toggle('on', b.dataset.mode === S.coach.mode));
+  $('#coachSub').textContent = on ? 'أونلاين · بيحتاج نت' : 'أوفلاين · على تليفونك';
+  $('#coachModeNote').textContent = on
+    ? 'المدرب الأونلاين شغال دلوقتي. اللي بتكتبه بيتبعت لخدمة خارجية على الإنترنت، ولو النت قطع هرجع للأوفلاين لوحده.'
+    : 'المدرب الأوفلاين شغال دلوقتي. ردوده مكتوبة مقدمًا ومفيش حاجة بتطلع من تليفونك.';
+}
+function renderCoach(){
+  coachInit();
+  const box = $('#chatBox');
+  if (!box) return;
+  box.innerHTML = S.coach.msgs.map(m =>
+    '<div class="bub ' + (m.r === 'u' ? 'u' : (m.r === 's' ? 'sys' : 'c')) + '">' + esc(m.t) + '</div>').join('');
+  renderChips();
+  renderMoods();
+  coachModeUI();
+  renderGenStat();
+  box.scrollTop = box.scrollHeight;
+}
+function coachNoteMood(k){
+  const d = TODAY();
+  S.coach.moods = (S.coach.moods || []).filter(m => m.d !== d);
+  S.coach.moods.push({d: d, k: k});
+  if (S.coach.moods.length > 60) S.coach.moods = S.coach.moods.slice(-60);
+  save();
+}
+function coachScripted(k, text){
+  k = (k && CREPLY[k]) ? k : 'other';
+  const tok = coachToken;
+  showTyping();
+  setTimeout(() => {
+    if (tok !== coachToken || !ACTIVE || locked){ hideTyping(); return; }
+    hideTyping();
+    cPush('c', genReply(k, text || ''));
+    S.coach.chips = CCHIPS[k] || CCHIPS.other;
+    save(); renderCoach(); renderGenStat();
+  }, 520 + Math.random() * 430);
+}
+function coachContextLine(){
+  const st = streak();
+  const last = S.relapses.length ? S.relapses[S.relapses.length - 1] : null;
+  const mins = (S.study[TODAY()] || []).reduce((a, r) => a + r.m, 0);
+  return 'معطيات حالته دلوقتي: ' + st + ' يوم من غير العادة. ' +
+    (last ? 'آخر رجوع كان يوم ' + last.date + ' بعد ' + last.len + ' يوم. ' : 'لسه مسجلش رجوع. ') +
+    'مذاكرة النهاردة: ' + mins + ' دقيقة.';
+}
+async function coachFetch(){
+  const hist = S.coach.msgs.filter(m => m.r !== 's').slice(-8)
+    .map(m => ({role: m.r === 'u' ? 'user' : 'assistant', content: m.t}));
+  const ctrl = new AbortController();
+  coachAbort = ctrl;
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  let res;
+  try {
+    res = await fetch(COACH_API, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'openai', temperature: 0.85, max_tokens: 300,
+        messages: [{role:'system', content: COACH_SYS + ' ' + coachContextLine()}].concat(hist)
+      }),
+      signal: ctrl.signal
+    });
+  } finally { clearTimeout(timer); if (coachAbort === ctrl) coachAbort = null; }
+  if (!res.ok){ const e = new Error('http ' + res.status); e.status = res.status; throw e; }
+  const j = await res.json();
+  const out = j && j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : '';
+  return (out || '').trim();
+}
+async function coachOnlineReply(k, text){
+  const tok = coachToken;
+  showTyping();
+  try {
+    const reply = await coachFetch();
+    if (tok !== coachToken || !ACTIVE || locked) return;
+    hideTyping();
+    if (!reply) throw new Error('empty');
+    cPush('c', reply);
+    S.coach.chips = CCHIPS[k || 'other'] || CCHIPS.other;
+    save(); renderCoach();
+  } catch (err){
+    if (tok !== coachToken || !ACTIVE || locked){ hideTyping(); return; }
+    hideTyping();
+    const why = (err && err.status === 402)
+      ? 'الخدمة المجانية مزحومة دلوقتي (رد واحد كل ٤٥ ثانية تقريبًا)، فهرد عليك من المدرب الأوفلاين.'
+      : 'مش قادر أوصل للنت دلوقتي، فهرد عليك من المدرب الأوفلاين.';
+    cPush('s', why);
+    cPush('c', genReply(k, text || ''));
+    S.coach.chips = CCHIPS[k] || CCHIPS.other;
+    save(); renderCoach();
+  }
+}
+function coachUser(text){
+  text = (text || '').trim();
+  if (!text) return;
+  cPush('u', text);
+  S.coach.chips = [];
+  const k = detectIntent(text);
+  if (k){ S.coach.lastIntent = k; coachNoteMood(k); }
+  save(); renderCoach();
+  if (S.coach.mode === 'on') coachOnlineReply(k, text); else coachScripted(k, text);
+}
+function coachDoReset(){
+  const len = streak();
+  if (len > 0){ S.relapses.push({date: TODAY(), len: len}); S.best = Math.max(S.best || 0, len); }
+  S.start = TODAY(); S.celeb = []; save();
+  cPush('s', len > 0 ? 'العدّاد بدأ من جديد. سجلنا ' + len + ' يوم قبل كده.' : 'العدّاد بدأ من جديد.');
+  cPush('c', 'أول يوم مش صغير. اللي فات مش بيتمسح، واللي جاي في إيدك.');
+  S.coach.chips = CCHIPS.checkin;
+  save(); renderAll(); animateCounter(0); toast('عدّاد جديد بدأ');
+}
+function coachAct(a){
+  if (a === 'breath'){
+    go('tools');
+    setTimeout(() => {
+      const el = $('#t-breath'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      if (!brOn) brStart();
+    }, 240);
+    toast('٣ دورات وهترجع تكلمني');
+  } else if (a === 'delay'){
+    go('tools');
+    setTimeout(() => {
+      dlMin = 10; dlLeft = 600; dlStart();
+      const el = $('#t-delay'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 240);
+    toast('العدّاد بدأ: ١٠ دقايق');
+  } else if (a === 'now'){
+    go('tools');
+    setTimeout(() => { const el = $('#altList'); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 240);
+  } else if (a === 'dua'){
+    const arr = DUAS.filter(x => x.sec === 'now');
+    const d = arr[Math.floor(Math.random() * arr.length)] || DUAS[0];
+    cPush('c', 'قول: ' + d.t + '\n(' + d.m + ')');
+    S.coach.chips = CCHIPS.dua;
+    save(); renderCoach();
+  } else if (a === 'duas'){ go('duaa'); }
+  else if (a === 'game'){ go('games'); }
+  else if (a === 'pomo'){ go('study'); setTimeout(() => { pomoSet('focus'); pomoStart(); }, 240); }
+  else if (a === 'prog'){ go('progress'); }
+  else if (a === 'why'){
+    cPush('c', 'مش محتاج تحكي كل حاجة. بس فكر: كان الوقت ليل؟ كنت لوحدك؟ كنت زهقان؟ افتكر آخر ١٠ دقايق قبلها، ده اللي بيفيد المرة الجاية.');
+    S.coach.chips = CCHIPS.relapse;
+    save(); renderCoach();
+  } else if (a === 'reset'){
+    cPush('c', 'لو رجعت، مش هزعّلك. نبدأ عدّاد جديد من النهاردة؟ ده هيسجل المحاولة ويفتح صفحة جديدة.');
+    S.coach.chips = [{t:'أيوه ابدأ من جديد', a:'reset2'}, {t:'لا، سيبها', a:'cancel'}];
+    save(); renderCoach();
+  } else if (a === 'reset2'){ coachDoReset(); }
+  else if (a === 'cancel'){
+    cPush('c', 'تمام، سيبها زي ما هي. لو غيرت رأيك قولي وأنا معاك.', CCHIPS.checkin);
+    save(); renderCoach();
+  }
+}
+function coachOpen(){
+  coachInit();
+  const c = S.coach;
+  if (!c.msgs.length){
+    cPush('c', 'أهلًا. أنا المدرب اللي جوه التطبيق، ومش هحكم عليك. عامل ايه النهاردة؟');
+    c.chips = CCHIPS.checkin;
+  } else if (c.lastIntent && (Date.now() - (c.lastAt || 0)) > 3 * 3600 * 1000){
+    const lab = (MOODS[c.lastIntent] || {}).n || '';
+    cPush('c', 'رجعت تاني، حلو. آخر مرة كنت ' + (lab ? 'بتقول إنك ' + lab : 'بتتكلم معايا') + '. النهاردة عامل ايه؟');
+    c.chips = CCHIPS.checkin;
+  }
+  save(); renderCoach();
+}
+function coachBoot(){
+  coachInit();
+  renderCoach();
+}
+$('#chatChips').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const c = (S.coach.chips || [])[Number(b.dataset.i)];
+  if (!c) return;
+  if (c.a) coachAct(c.a); else coachUser(c.t);
+});
+function coachSendInput(){
+  const el = $('#chatInput');
+  if (!el) return;
+  const v = el.value;
+  el.value = '';
+  coachUser(v);
+}
+$('#chatSend').addEventListener('click', coachSendInput);
+$('#chatInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); coachSendInput(); } });
+$('#coachMode').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const m = b.dataset.mode;
+  if (S.coach.mode === m) return;
+  S.coach.mode = m; save();
+  cPush('s', m === 'on'
+    ? 'المدرب الأونلاين اتفعّل. محتاج نت، واللي بتكتبه بيتبعت لخدمة خارجية على الإنترنت.'
+    : 'رجعنا للمدرب الأوفلاين. مفيش حاجة بتطلع من تليفونك.');
+  save(); renderCoach();
+});
+let coachClearArmed = false;
+$('#coachReset').addEventListener('click', () => {
+  const b = $('#coachReset');
+  if (!coachClearArmed){
+    coachClearArmed = true; b.textContent = 'متأكد؟';
+    setTimeout(() => { if (coachClearArmed){ coachClearArmed = false; b.textContent = 'جديد'; } }, 4000);
+    return;
+  }
+  coachClearArmed = false; b.textContent = 'جديد';
+  S.coach.msgs = []; S.coach.chips = CCHIPS.checkin; S.coach.lastIntent = null; save();
+  cPush('c', 'بدأنا صفحة جديدة. عامل ايه النهاردة؟');
+  renderCoach(); toast('الشات اتصفّر');
+});
+/* ===== reply generator: engine ===== */
+const genUsed = new Set();
+let genLast = '';
+function gpick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function coachMods(text, k){
+  const n = normAr(text || '');
+  const h = new Date().getHours();
+  const m = {night:false, morning:false, bed:false, alone:false, strong:false, phone:false, slipped:false, school:false};
+  if (h >= 22 || h < 5) m.night = true; else if (h >= 5 && h < 11) m.morning = true;
+  if (/سرير|نايم|نومي/.test(n)) m.bed = true;
+  if (/بالليل|الليل|سهران/.test(n)) m.night = true;
+  if (/لوحدي|وحده|وحيد|مفيش حد|محدش/.test(n)) m.alone = true;
+  if (/قويه|قوي|جدا|اووي|مش قادر|هقع|هضعف|شديده/.test(n)) m.strong = true;
+  if (/موبايل|تليفون|شاشه|فون/.test(n)) m.phone = true;
+  if (k === 'relapse') m.slipped = true;
+  if (/مذاكره|امتحان|واجب|دراسه|مدرسه/.test(n)) m.school = true;
+  return m;
+}
+function genCapacity(){
+  let total = 0;
+  Object.keys(G.ack).forEach(k => {
+    if (k === 'harm') return;
+    let steps = 0;
+    (G.stepFor[k] || ['urge']).forEach(g => { steps += (G.steps[g] || []).length; });
+    total += G.open.length * G.ack[k].length * (G.fact[k] || G.fact.other).length * (G.close[k] || G.close.other).length * Math.max(1, steps);
+  });
+  return total;
+}
+function genReply(k, text){
+  if (k === 'harm') return CREPLY.harm[0];
+  if (S.coach) S.coach.genCount = (S.coach.genCount || 0) + 1;
+  if (!G.ack[k]) k = 'other';
+  const ack = G.ack[k] || G.ack.other;
+  const fact = G.fact[k] || G.fact.other;
+  const close = G.close[k] || G.close.other;
+  const mods = coachMods(text, k);
+  const pool = [];
+  (G.stepFor[k] || ['urge']).forEach(g => {
+    if (!G.steps[g]) return;
+    if (g === 'night' && !mods.night) return;
+    if (g === 'sleep' && !mods.night) return;
+    if (g === 'phone' && !mods.phone) return;
+    if (g === 'alone' && !(mods.alone || k === 'lonely')) return;
+    if (g === 'stress' && !(mods.school || k === 'sad' || k === 'guilty' || k === 'help')) return;
+    pool.push.apply(pool, G.steps[g]);
+  });
+  if (!pool.length) pool.push.apply(pool, G.steps.urge);
+  const modLines = [];
+  ['night','bed','alone','strong','phone','slipped','school','morning'].forEach(key => {
+    if (mods[key] && G.mod[key]) modLines.push.apply(modLines, G.mod[key]);
+  });
+  const used = (S.coach && S.coach.used) ? S.coach.used : [];
+  for (let i = 0; i < 40; i++){
+    const parts = [gpick(G.open), gpick(ack)];
+    if (modLines.length && Math.random() < 0.85) parts.push(gpick(modLines));
+    parts.push(gpick(fact));
+    const nSteps = mods.strong ? 2 : 1;
+    const chosen = [];
+    let guard = 0;
+    while (chosen.length < nSteps && guard++ < 40){
+      const s = gpick(pool);
+      if (chosen.indexOf(s) < 0) chosen.push(s);
+    }
+    parts.push(chosen.join(' '));
+    parts.push(gpick(close));
+    const out = parts.join(' ');
+    if (out === genLast || genUsed.has(out) || used.indexOf(out) >= 0) continue;
+    genUsed.add(out);
+    genLast = out;
+    if (S.coach) S.coach.used = used.concat([out]).slice(-40);
+    return out;
+  }
+  const out = gpick(G.open) + ' ' + gpick(ack) + ' ' + gpick(fact) + ' ' + gpick(pool) + ' ' + gpick(G.extraTail);
+  genUsed.add(out); genLast = out;
+  if (S.coach) S.coach.used = used.concat([out]).slice(-40);
+  return out;
+}
+function fmtNum(n){
+  return toAr(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+}
+function renderGenStat(){
+  const el = $('#genStat');
+  if (!el) return;
+  el.innerHTML = '<b>' + fmtNum(genCapacity()) + '</b> تركيبة رد ممكنة · ولّدت <b>' + toAr(S.coach.genCount || 0) + '</b>';
+}
+function genTest(n){
+  const set = new Set();
+  let prev = '', consec = 0;
+  const keys = Object.keys(G.ack).filter(x => x !== 'harm');
+  for (let i = 0; i < n; i++){
+    const r = genReply(keys[i % keys.length], '');
+    if (r === prev) consec++;
+    set.add(r);
+    prev = r;
+  }
+  return {asked: n, distinct: set.size, consecutiveDup: consec, capacity: genCapacity()};
+}
+/* ================= stats, badges, leaderboard ================= */
+function streakOf(st){ if (!st || !st.start) return 0; const d = daysBetween(st.start, TODAY()); return d > 0 ? d : 0; }
+function totalClean(st){ return (st.relapses || []).reduce((a, r) => a + (r.len || 0), 0) + streakOf(st); }
+function studyTotal(st){ let t = 0; const m = st.study || {}; Object.keys(m).forEach(d => (m[d] || []).forEach(r => { t += r.m || 0; })); return t; }
+function studyWeekMin(st){
+  let t = 0; const m = st.study || {};
+  for (let i = 0; i < 7; i++){ const d = new Date(); d.setDate(d.getDate() - i); (m[iso(d)] || []).forEach(r => { t += r.m || 0; }); }
+  return t;
+}
+function studyDays(st){ const m = st.study || {}; return Object.keys(m).filter(d => (m[d] || []).length).length; }
+function coachMsgs(st){ return ((st.coach && st.coach.msgs) || []).filter(m => m.r === 'u').length; }
+const BADGES = [
+  {id:'d1', n:'أول يوم', c:'يوم واحد من غيرها', i:'🌱', ok:function(st){ return st >= 1; }},
+  {id:'d3', n:'٣ أيام', c:'٣ أيام متواصلة', i:'🌿', ok:function(st){ return st >= 3; }},
+  {id:'d7', n:'أسبوع', c:'٧ أيام متواصلة', i:'⭐', ok:function(st){ return st >= 7; }},
+  {id:'d14', n:'أسبوعين', c:'١٤ يوم متواصلين', i:'🔥', ok:function(st){ return st >= 14; }},
+  {id:'d30', n:'شهر', c:'٣٠ يوم متواصلين', i:'🏅', ok:function(st){ return st >= 30; }},
+  {id:'d60', n:'شهرين', c:'٦٠ يوم متواصلين', i:'🎯', ok:function(st){ return st >= 60; }},
+  {id:'d90', n:'٩٠ يوم', c:'٩٠ يوم متواصلين', i:'💎', ok:function(st){ return st >= 90; }},
+  {id:'d180', n:'١٨٠ يوم', c:'١٨٠ يوم متواصلين', i:'👑', ok:function(st){ return st >= 180; }},
+  {id:'d365', n:'سنة', c:'٣٦٥ يوم متواصلين', i:'🏆', ok:function(st){ return st >= 365; }},
+  {id:'comeback', n:'قمت تاني', c:'تبدأ من جديد بعد انتكاسة', i:'🔁', ok:function(st, s2){ return (s2.relapses || []).length > 0 && st >= 1; }},
+  {id:'study7', n:'أسبوع مذاكرة', c:'٧ أيام فيهم مذاكرة', i:'📚', ok:function(st, s2){ return studyDays(s2) >= 7; }},
+  {id:'coach10', n:'١٠ محادثات', c:'١٠ رسايل للمدرب', i:'💬', ok:function(st, s2){ return coachMsgs(s2) >= 10; }},
+  {id:'mood7', n:'متابعة أسبوع', c:'٧ أيام سجلت مزاجك', i:'📈', ok:function(st, s2){ return ((s2.coach && s2.coach.moods) || []).length >= 7; }}
+];
+function evalBadges(){
+  if (!S.badges || typeof S.badges !== 'object') S.badges = {};
+  const st = streak(), fresh = [];
+  BADGES.forEach(b => {
+    if (!S.badges[b.id] && b.ok(st, S)){ S.badges[b.id] = TODAY(); fresh.push(b.n); }
+  });
+  if (fresh.length) save();
+  return fresh;
+}
+function renderStats(){
+  const st = streak(), best = bestStreak(), rel = S.relapses.length;
+  const clean = totalClean(S);
+  const lens = S.relapses.map(r => r.len || 0);
+  const longest = Math.max.apply(null, [best, st].concat(lens.length ? lens : [0]));
+  const avg = Math.round(clean / (rel + 1));
+  const rows = [
+    ['أيام متواصلة دلوقتي', st + ' يوم'],
+    ['أفضل سلسلة', best + ' يوم'],
+    ['إجمالي الأيام النضيفة', clean + ' يوم'],
+    ['مرات الرجوع', rel],
+    ['متوسط طول المحاولة', avg + ' يوم'],
+    ['أطول محاولة', longest + ' يوم'],
+    ['مذاكرة (كل الوقت)', fmtMin(studyTotal(S))],
+    ['مذاكرة الأسبوع', fmtMin(studyWeekMin(S))],
+    ['رسايل للمدرب', coachMsgs(S)]
+  ];
+  $('#statsGrid').innerHTML = rows.map(r =>
+    '<div class="stat-row"><span>' + r[0] + '</span><b>' + (typeof r[1] === 'number' ? toAr(r[1]) : r[1]) + '</b></div>').join('');
+  $('#stBadge').textContent = st + ' يوم';
+  const got = S.badges || {};
+  $('#badgeCount').textContent = toAr(Object.keys(got).length) + ' من ' + toAr(BADGES.length);
+  const IC_ON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg>';
+  const IC_OFF = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  $('#badgeGrid').innerHTML = BADGES.map(b => {
+    const d = got[b.id];
+    return '<div class="bg ' + (d ? 'on' : 'lock') + '"><i>' + (d ? IC_ON : IC_OFF) + '</i><b>' + b.n +
+      '</b><span>' + (d ? d : b.c) + '</span></div>';
+  }).join('');
+}
+function boardRows(){
+  const rows = REG.list.map(p => {
+    const st = loadProfile(p.id);
+    const cur = streakOf(st);
+    return {id: p.id, name: p.name, cur: cur, best: Math.max(st.best || 0, cur), rel: (st.relapses || []).length, clean: totalClean(st)};
+  });
+  rows.sort((a, b) => (b.cur - a.cur) || (b.best - a.best) || (b.clean - a.clean) || a.name.localeCompare(b.name));
+  return rows;
+}
+function renderBoard(){
+  const rows = boardRows();
+  $('#boardCount').textContent = toAr(rows.length) + ' بروفايل';
+  $('#boardList').innerHTML = rows.map((r, i) => {
+    const me = ACTIVE && r.id === ACTIVE.id;
+    return '<div class="board-row' + (me ? ' me' : '') + '"><span class="board-rk">' + toAr(i + 1) + '</span>' +
+      '<span class="board-nm">' + esc(r.name) + (me ? ' (انت)' : '') + '</span>' +
+      '<span class="board-n">' + toAr(r.cur) + '</span><span class="board-n">' + toAr(r.best) + '</span>' +
+      '<span class="board-n">' + toAr(r.rel) + '</span></div>';
+  }).join('');
+  const myIdx = rows.map(r => r.id).indexOf(ACTIVE ? ACTIVE.id : '');
+  if ($('#homeRank')){
+    $('#homeRank').textContent = myIdx >= 0 ? ('ترتيبك ' + toAr(myIdx + 1) + ' من ' + toAr(rows.length)) : 'ترتيبك';
+    const st = streak(), got = S.badges || {};
+    const next = BADGES.filter(b => !got[b.id])[0];
+    $('#homeNextBadge').textContent = next ? ('الشارة الجاية: ' + next.n + ' · ' + next.c) : 'خدت كل الشارات';
+    $('#homeBadges').textContent = toAr(Object.keys(got).length) + ' شارة';
+  }
+}
+function renderAllStats(){
+  const fresh = evalBadges();
+  renderStats();
+  renderBoard();
+  if (fresh.length && !locked){
+    const msg = 'شارة جديدة: ' + fresh[0] + (fresh.length > 1 ? ' و' + toAr(fresh.length - 1) + ' كمان' : '');
+    setTimeout(() => { if (locked) return; toast(msg); confetti(34); }, 800);
+  }
+}
+/* ================= biometrics (optional, https only) ================= */
+function bioSupported(){
+  /* WebAuthn needs a real https origin (or localhost for testing): on file://
+     there is no valid rp id, so the option must never be offered there. */
+  const httpsOrigin = location.protocol === 'https:' ||
+    (location.protocol === 'http:' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1'));
+  return httpsOrigin && window.isSecureContext === true &&
+    typeof PublicKeyCredential !== 'undefined' && !!navigator.credentials &&
+    typeof navigator.credentials.create === 'function' &&
+    typeof navigator.credentials.get === 'function';
+}
+function bioAvailable(){
+  if (!bioSupported()) return Promise.resolve(false);
+  try {
+    if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== 'function') return Promise.resolve(false);
+    return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){ return !!v; }).catch(function(){ return false; });
+  } catch(e){ return Promise.resolve(false); }
+}
+function bioB64(buf){
+  const bytes = new Uint8Array(buf);
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+  return btoa(out).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function bioUnb64(str){
+  const s2 = String(str).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(s2);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function bioRand(n){
+  const a = new Uint8Array(n);
+  (window.crypto || window.msCrypto).getRandomValues(a);
+  return a;
+}
+async function bioRegister(){
+  if (!ACTIVE) throw new Error('no-profile');
+  const cred = await navigator.credentials.create({publicKey: {
+    challenge: bioRand(32),
+    rp: {name: 'ملاحظات'},
+    user: {id: bioRand(16), name: (ACTIVE.id + '@phone'), displayName: ACTIVE.name || 'profile'},
+    pubKeyCredParams: [{type: 'public-key', alg: -7}, {type: 'public-key', alg: -257}],
+    authenticatorSelection: {authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred'},
+    timeout: 60000,
+    attestation: 'none'
+  }});
+  if (!cred || !cred.rawId) throw new Error('no-cred');
+  S.bio = {id: bioB64(cred.rawId), at: TODAY()};
+  save();
+  return true;
+}
+async function bioUnlock(){
+  if (!S.bio || !bioSupported()) return false;
+  const cred = await navigator.credentials.get({publicKey: {
+    challenge: bioRand(32),
+    allowCredentials: [{type: 'public-key', id: bioUnb64(S.bio.id)}],
+    userVerification: 'required',
+    timeout: 60000
+  }});
+  if (!cred) return false;
+  unlock();
+  return true;
+}
+function bioPaint(){
+  const btn = $('#bioBtn');
+  if (btn) btn.classList.toggle('hide', !(S.bio && S.bio.id && bioSupported()));
+}
+/* ================= sheets: settings / about ================= */
+function closeSheet(){ const o = document.getElementById('sheetOv'); if (o) o.remove(); }
+function openSheet(html){
+  closeSheet();
+  const ov = document.createElement('div');
+  ov.className = 'sheet-ov'; ov.id = 'sheetOv';
+  ov.innerHTML = '<div class="sheet">' + html + '</div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
+  return ov;
+}
+function openSettings(){
+  const lockOpts = [[0,'فورًا'],[20,'٢٠ ثانية'],[60,'دقيقة'],[300,'٥ دقايق']];
+  const html =
+    '<h2><span>الإعدادات</span><button class="btn sm" id="setX">تم</button></h2>' +
+    '<div class="srow"><div><div class="lb">الثيم</div><div class="sb">لون التطبيق كله</div></div>' +
+      '<div class="seg" id="themeSeg">' + Object.keys(THEMES).map(function(k){ return '<button data-th="' + k + '"' + (S.theme === k ? ' class="on"' : '') + '><i class="sw-dot" style="background:' + THEMES[k].acc + '"></i>' + THEMES[k].n + '</button>'; }).join('') + '</div></div>' +
+    '<div class="srow"><div><div class="lb">تغيير الرقم السري</div><div class="sb">٦ أرقام، ومفيش استرجاع لو نسيته</div></div></div>' +
+    '<div style="display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap">' +
+      '<input id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="الرقم الجديد" style="flex:1;min-width:120px">' +
+      '<input id="newPin2" type="password" inputmode="numeric" maxlength="6" placeholder="أعد الرقم" style="flex:1;min-width:120px">' +
+      '<button class="btn pri" id="savePin">حفظ</button>' +
+    '</div>' +
+    '<div class="srow"><div><div class="lb">القفل التلقائي</div><div class="sb">لما تسيب التطبيق وترجع</div></div>' +
+      '<div class="seg" id="lockSeg">' + lockOpts.map(o => '<button data-v="' + o[0] + '"' + ((S.lockAfter === o[0]) ? ' class="on"' : '') + '>' + o[1] + '</button>').join('') + '</div></div>' +
+    '<div class="srow"><div><div class="lb">إخفاء معاينة التقدّم</div><div class="sb">العدّاد وشريط الأسبوع على الشاشة الرئيسية</div></div>' +
+      '<button class="sw' + (S.hidePreview ? ' on' : '') + '" id="swPrev"><i></i></button></div>' +
+    '<div class="srow"><div><div class="lb">امسح المعاينة الظاهرة دلوقتي</div><div class="sb">ترجع تظهر لما تفتح التطبيق تاني</div></div>' +
+      '<button class="btn sm" id="clearPrev">امسح</button></div>' +
+    '<div class="srow"><div><div class="lb">ثبّت التطبيق</div><div class="sb">أيقونة على الشاشة الرئيسية وتفتح من غير متصفح</div></div>' + (location.protocol.indexOf('http')===0 ? '<button class="btn sm" onclick="doInstall()">ثبّت</button>' : '<span class="sb">لازم يفتح من لينك https</span>') + '</div>' +
+    '<div class="srow"><div class="lb">عن البرنامج</div><button class="btn sm" id="aboutBtn">افتح</button></div>' +
+    '<div class="srow"><div><div class="lb">اسم البروفايل</div><div class="sb">الاسم اللي بيظهر في شاشة القفل</div></div></div>' +
+    '<div style="display:flex;gap:8px;margin:4px 0 12px"><input id="profName" maxlength="18" placeholder="الاسم" style="flex:1"><button class="btn pri" id="profSave">حفظ</button></div>' +
+    '<div class="srow hide" id="bioRow"><div><div class="lb">فتح بالبصمة</div><div class="sb">بصمة أو وش الجهاز بدل الكود. بنخزن معرّف الجهاز بس، مفيش أي حاجة عن بصمتك.</div></div>' +
+      '<button class="sw" id="swBio"><i></i></button></div>' +
+    '<div class="srow"><div><div class="lb">إضافة شخص جديد</div><div class="sb">بروفايل تاني برقم سري وبيانات لوحدها</div></div>' +
+      '<button class="btn sm" id="addProf">إضافة</button></div>' +
+    '<div class="srow"><div><div class="lb" style="color:var(--bad-soft)">احذف البروفايل ده</div><div class="sb">كل بيانات البروفايل ده هتتمسح، ومفيش رجوع</div></div>' +
+      '<button class="btn sm" id="wipeBtn" style="color:var(--bad-soft);border-color:rgba(var(--bad-rgb),.3)">احذف</button></div>' +
+    '<p class="muted" style="margin:14px 0 0;font-size:12px">كل حاجة محفوظة على تليفونك بس. مفيش نت ومفيش حساب.</p>';
+  openSheet(html);
+  $('#setX').addEventListener('click', closeSheet);
+  $('#themeSeg').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    applyTheme(b.dataset.th);
+  });
+  $('#lockSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    S.lockAfter = Number(b.dataset.v); save();
+    $$('#lockSeg button').forEach(x => x.classList.toggle('on', x === b));
+  });
+  $('#swPrev').addEventListener('click', () => {
+    S.hidePreview = !S.hidePreview; save();
+    $('#swPrev').classList.toggle('on', S.hidePreview);
+    renderHome();
+  });
+  $('#clearPrev').addEventListener('click', () => {
+    revealPreview = false;
+    if (!S.hidePreview){ S.hidePreview = true; save(); $('#swPrev').classList.add('on'); }
+    renderHome(); toast('المعاينة اتخفت');
+  });
+  $('#savePin').addEventListener('click', () => {
+    const a = ($('#newPin').value || '').trim(), b = ($('#newPin2').value || '').trim();
+    if (!/^[0-9]{6}$/.test(a)){ toast('الرقم لازم ٦ أرقام'); return; }
+    if (a !== b){ toast('الرقمين مش زي بعض'); return; }
+    S.pin = a; S.wrong = 0; S.coolUntil = 0; save();
+    $('#newPin').value = ''; $('#newPin2').value = '';
+    toast('الرقم اتغير'); buzz(20);
+  });
+  $('#aboutBtn').addEventListener('click', openAbout);
+  bioAvailable().then(ok => {
+    const row = $('#bioRow');
+    if (!row) return;
+    if (!ok && !(S.bio && S.bio.id)) return;
+    row.classList.remove('hide');
+    $('#swBio').classList.toggle('on', !!(S.bio && S.bio.id));
+  });
+  const bioSw = $('#swBio');
+  if (bioSw) bioSw.addEventListener('click', async () => {
+    if (S.bio && S.bio.id){
+      S.bio = null; save(); bioSw.classList.remove('on'); bioPaint();
+      toast('البصمة اتقفلت، الكود شغال');
+      return;
+    }
+    try {
+      bioSw.classList.add('on');
+      await bioRegister();
+      bioPaint();
+      toast('البصمة اتفعّلت');
+    } catch (e){
+      bioSw.classList.remove('on');
+      S.bio = null; save();
+      toast('مش قادر أفعّل البصمة على الجهاز ده');
+    }
+  });
+  $('#profName').value = ACTIVE ? ACTIVE.name : '';
+  $('#profSave').addEventListener('click', () => {
+    const v = ($('#profName').value || '').trim();
+    if (!v){ toast('اكتب اسم'); return; }
+    if (!ACTIVE) return;
+    const p = REG.list.filter(x => x.id === ACTIVE.id)[0];
+    if (p) p.name = v;
+    ACTIVE.name = v;
+    saveReg();
+    const w = $('#whoName'); if (w) w.textContent = v;
+    toast('الاسم اتغير');
+  });
+  $('#addProf').addEventListener('click', () => { closeSheet(); openNewPane(true); });
+  let wipeArmed = false;
+  $('#wipeBtn').addEventListener('click', () => {
+    const b = $('#wipeBtn');
+    if (!wipeArmed){
+      wipeArmed = true; b.textContent = 'متأكد؟ البيانات هتتمسح';
+      setTimeout(()=>{ if (wipeArmed){ wipeArmed = false; b.textContent = 'احذف'; } }, 4500);
+      return;
+    }
+    wipeArmed = false;
+    deleteProfile();
+  });
+}
+function openAbout(){
+  const html =
+    '<h2><span>عن البرنامج</span><button class="btn sm" id="abX">تم</button></h2>' +
+    '<p class="muted" style="margin:0 0 10px">تطبيق بسيط بيساعدك تبعد عن العادة، ويعدّ لك الأيام اللي عدّيتها، ويديك أدوات لحظة ما الرغبة تيجي.</p>' +
+    '<p class="muted" style="margin:0 0 10px">فيه عدّاد، وتقويم، و٣٧ دعاء مقسّمين على أقسام، ومدرب بتتكلم معاه، وتمارين تنفّس، وعدّاد استنى، وألعاب، وبومودورو للمذاكرة.</p>' +
+    '<p class="muted" style="margin:0 0 10px">المدرب شغال أوفلاين على تليفونك. فيه كمان مود أونلاين اختياري بيحتاج نت، واللي بتكتبه فيه بيتبعت لخدمة خارجية. باقي التطبيق مبيطلعش منه حاجة.</p>' +
+    '<p class="muted" style="margin:0 0 10px">القفل ٦ أرقام، والتطبيق بيقفل لوحده لما تسيبه شوية. مفيش استرجاع للرقم لو نسيته، فخليه في حاجة تفتكرها.</p>' +
+    '<p class="muted" style="margin:0 0 10px">كل حاجة بتتحفظ على تليفونك بس. مفيش نت، مفيش حساب، ومحدش بيشوف حاجة.</p>' +
+    '<p class="muted" style="margin:0">معلومة: الكلام هنا معلومات عامة مش نصيحة طبية.</p>';
+  openSheet(html);
+  $('#abX').addEventListener('click', closeSheet);
+}
+$('#btnSet').addEventListener('click', openSettings);
+$('#homeSet').addEventListener('click', openSettings);
+
+/* ================= boot ================= */
+function renderAll(){ renderHome(); renderProgress(); renderStudy(); renderGames(); renderDua(); renderCoach(); renderAllStats(); }
+buildPad(); paintAlts(); paintAcc(); sfPaint(); dlPaint(); brPaint(); pomoPaint(); memNew(); schNew(); rtReset(); coachBoot();
+loadReg();
+if (!REG.list.length) migrateLegacy();
+applyTheme('indigo');
+showLock();
+window.__app = {
+  go: go, S: () => S, streak: streak, best: bestStreak, save: save, renderAll: renderAll,
+  showLock: showLock, unlock: unlock, confetti: confetti, checkMilestone: checkMilestone,
+  duas: () => DUAS.length, cheer: () => CHEER.length, genTest: genTest, genCapacity: genCapacity, lockState: () => ({locked: locked, stage: stage, buf: buf, cool: coolLeft()}),
+  setState: (patch) => { Object.assign(S, patch); save(); }
+};
+
+</script>
+
+<script>
+function doInstall(){
+  if (window.__installEvt){ window.__installEvt.prompt(); window.__installEvt = null; return; }
+  toast('من قائمة المتصفح: ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+}
+(function(){
+  if (!('serviceWorker' in navigator) || location.protocol.indexOf('http') !== 0) return;
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__installEvt = e; });
+})();
+</script>
+</body>
+</html>
