@@ -1,0 +1,2 @@
+# khotti-notes
+ملاحظات app
