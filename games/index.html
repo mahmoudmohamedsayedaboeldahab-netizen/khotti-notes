@@ -262,5 +262,14 @@ function mines(root){
 }
 open("ثعبان",nav.children[0]);
 </script>
+
+<script>
+/* يسجّل service worker الألعاب عشان الصفحة تفتح من غير نت */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+  });
+}
+</script>
 </body>
 </html>
