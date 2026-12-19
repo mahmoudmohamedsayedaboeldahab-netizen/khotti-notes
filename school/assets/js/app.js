@@ -124,6 +124,7 @@
   function lawBlock(b) {
     switch (b.k) {
       case 'lbl': return '<p class="law-lbl">' + b.x + '</p>';
+      case 'lbl2': return '<p class="law-lbl2">' + b.x + '</p>';
       case 'p': return '<p class="law-p">' + b.x + '</p>';
       case 'eq': return '<div class="eq' + lawSize(b.x) + '">' + lawFx(b.x) + '</div>';
       case 'ul': return '<ul class="law-ul">' + b.x.map(i => '<li>' + i + '</li>').join('') + '</ul>';
