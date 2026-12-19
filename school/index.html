@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1e">
-<meta name="description" content="بوابة أولى ثانوي: كتب الوزارة، ملخصات ومراجعات، مواقع مفيدة، وألعاب تشتغل من غير نت.">
+<meta name="description" content="بوابة أولى ثانوي: كتب الوزارة، قوانين الرياضيات بالحروف العربي، ملخصات ومراجعات، مواقع مفيدة، وألعاب تشتغل من غير نت.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon-180.png">
 <link rel="stylesheet" href="assets/fonts/cairo.css">
-<link rel="stylesheet" href="assets/css/app.css?v=4">
+<link rel="stylesheet" href="assets/css/app.css?v=5">
 </head>
 <body>
 <div class="glow glow-a"></div>
@@ -61,6 +61,10 @@
     <div id="homeSearchResults" class="list"></div>
 
     <div class="grid-2">
+      <a class="tile card wide" href="#laws">
+        <div class="tile-ico" style="--c1:#a78bfa;--c2:#3ddc97">📐</div>
+        <div><h3>قوانين الرياضيات</h3><p>كل القوانين بالحروف العربي على الشاشة</p></div>
+      </a>
       <a class="tile card" href="#books">
         <div class="tile-ico" style="--c1:#5b8cff;--c2:#3ddc97">📚</div>
         <div><h3>كتب الوزارة</h3><p>كل المواد، نسخة الوزارة PDF</p></div>
@@ -144,6 +148,32 @@
     <div class="list" id="pdfWeb"></div>
   </section>
 
+  <!-- القوانين -->
+  <section class="view" id="view-laws">
+    <div class="sec-head">
+      <h2>قوانين الرياضيات</h2>
+      <p>كل القوانين بالحروف العربي (أ ب ج، س، ص، نق، ط) • تشتغل أوفلاين</p>
+    </div>
+
+    <div class="card law-hero">
+      <div class="law-hero-in">
+        <span class="pill">مراجعة سريعة</span>
+        <p>القوانين اللي بتتنسى في الامتحان، مرتبة: الجبر، الهندسة، المثلثات، الهندسة التحليلية.</p>
+      </div>
+      <div class="law-hero-act">
+        <a class="btn btn-primary btn-sm" href="files/summary-math.pdf" target="_blank" rel="noopener"
+           data-open="lawpdf" data-t="قوانين الرياضيات" data-d="ملف PDF">حمّل الـ PDF</a>
+        <a class="btn btn-ghost btn-sm" href="games/math.html">امتحن نفسك</a>
+      </div>
+    </div>
+
+    <input id="lawSearch" class="search" type="search" placeholder="دوّر على قانون… فيثاغورس، المميز، الجيب" autocomplete="off">
+    <div class="chips wrap" id="lawChips"></div>
+    <div id="lawsBody"></div>
+    <p class="empty" id="lawEmpty" hidden>مفيش قانون بالاسم ده</p>
+    <p class="foot-note">نفس القوانين دي موجودة في ملف PDF لو حبيت تطبعها، ولو لقيت رمز إنجليزي في أي كتاب تاني، شوف مفتاح الرموز في آخر الصفحة.</p>
+  </section>
+
   <!-- المواقع -->
   <section class="view" id="view-links">
     <div class="sec-head">
@@ -173,6 +203,7 @@
 <nav class="tabbar" id="tabbar">
   <a href="#home" class="tab is-active" data-view="home"><span>🏠</span><b>الرئيسية</b></a>
   <a href="#books" class="tab" data-view="books"><span>📚</span><b>الكتب</b></a>
+  <a href="#laws" class="tab" data-view="laws"><span>📐</span><b>القوانين</b></a>
   <a href="#pdfs" class="tab" data-view="pdfs"><span>📝</span><b>الملخصات</b></a>
   <a href="#links" class="tab" data-view="links"><span>🔗</span><b>المواقع</b></a>
   <a href="#games" class="tab" data-view="games"><span>🎮</span><b>الألعاب</b></a>
@@ -181,6 +212,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/laws.js"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>

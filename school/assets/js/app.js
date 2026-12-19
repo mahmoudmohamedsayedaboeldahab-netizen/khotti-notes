@@ -6,6 +6,7 @@
     set(k, v) { try { localStorage.setItem('school.' + k, JSON.stringify(v)); } catch (e) {} }
   };
   const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const norm = t => String(t).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim().toLowerCase();
 
   function toast(msg) {
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -23,7 +24,7 @@
   };
 
   /* ---------- routing ---------- */
-  const views = ['home', 'books', 'pdfs', 'links', 'games'];
+  const views = ['home', 'books', 'laws', 'pdfs', 'links', 'games'];
   function go(view) {
     if (!views.includes(view)) view = 'home';
     $$('.view').forEach(v => v.classList.toggle('is-active', v.id === 'view-' + view));
@@ -113,6 +114,71 @@
       <span class="badge">نت</span><div class="g-emoji">${g.emoji}</div>
       <div><b>${g.t}</b><span>${g.d}</span></div></a>`).join('');
 
+  /* ---------- laws ---------- */
+  const lawFx = s => s
+    .replace(/\{([^{}]+)\}/g, '$1')
+    .replace(/([\u0600-\u06FF]+)/g, '<i class="v">$1</i>');
+  const lawLen = s => s.replace(/<[^>]+>/g, '').length;
+  const lawSize = s => lawLen(s) > 38 ? ' xs' : lawLen(s) > 26 ? ' sm' : '';
+  const lawCell = s => '<span class="eq2' + lawSize(s) + '">' + lawFx(s) + '</span>';
+  function lawBlock(b) {
+    switch (b.k) {
+      case 'lbl': return '<p class="law-lbl">' + b.x + '</p>';
+      case 'p': return '<p class="law-p">' + b.x + '</p>';
+      case 'eq': return '<div class="eq' + lawSize(b.x) + '">' + lawFx(b.x) + '</div>';
+      case 'ul': return '<ul class="law-ul">' + b.x.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+      case 'note': return '<div class="law-note">' + b.x + '</div>';
+      case 'keys': return '<div class="law-keys">' + b.x + '</div>';
+      case 'cards': return '<div class="law-cards">' + b.x.map(c =>
+        '<div class="law-card">' +
+          '<div class="lc-t' + (c.t.indexOf('{') > -1 ? ' fx">' + lawCell(c.t) : '">' + c.t) + '</div>' +
+          (c.s ? '<div class="lc-s"><span class="lc-lbl">مثال</span>' + lawCell(c.s) + '</div>' : '') +
+          (c.a ? '<div class="lc-a"><span class="lc-lbl">المساحة</span>' + c.a + '</div>' : '') +
+          (c.p ? '<div class="lc-a"><span class="lc-lbl">المحيط / الحجم</span>' + c.p + '</div>' : '') +
+          (c.l ? '<div class="lc-a"><span class="lc-lbl">بالكلام</span>' + c.l + '</div>' : '') +
+        '</div>').join('') + '</div>';
+      case 'table': return '<div class="law-tbl-wrap"><table class="law-tbl"><thead><tr>' +
+        b.head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+        b.rows.map(r => '<tr>' + r.map(c => '<td>' + (typeof c === 'string' ? c : lawCell(c.eq)) + '</td>').join('') + '</tr>').join('') +
+        '</tbody></table></div>';
+    }
+    return '';
+  }
+  function renderLaws() {
+    const box = $('#lawsBody');
+    box.innerHTML = LAWS.map(s =>
+      '<section class="card law-sec" id="law-' + s.id + '">' +
+        '<div class="law-sec-head"><span class="law-ico">' + s.ico + '</span><h3>' + s.t + '</h3></div>' +
+        s.blocks.map(lawBlock).join('') +
+      '</section>').join('');
+
+    const chips = $('#lawChips');
+    chips.innerHTML = LAWS.map((s, i) => '<button class="chip' + (i === 0 ? ' on' : '') + '" data-go="' + s.id + '">' + s.ico + ' ' + s.t + '</button>').join('');
+    chips.onclick = e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      $$('.chip', chips).forEach(c => c.classList.toggle('on', c === b));
+      const sec = $('#law-' + b.dataset.go);
+      if (sec) window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - 74, behavior: 'smooth' });
+    };
+
+    $('#lawSearch').oninput = e => {
+      const q = norm(e.target.value);
+      let shown = 0;
+      $$('.law-sec', box).forEach(sec => {
+        let any = false;
+        [...sec.children].forEach((el, i) => {
+          if (i === 0) return;
+          const hit = !q || norm(el.textContent).includes(q);
+          el.hidden = !hit;
+          if (hit) any = true;
+        });
+        sec.hidden = !any;
+        if (any) shown++;
+      });
+      $('#lawEmpty').hidden = shown > 0;
+    };
+  }
+
   /* ---------- track opens ---------- */
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-open]');
@@ -130,8 +196,10 @@
       if ((s.name + ' ' + b.t + ' ' + s.tag).includes(q)) hits.push({ t: b.t, d: s.name, u: CDN + b.f, e: s.emoji });
     }));
     [...PDF_LOCAL, ...PDF_MADE].forEach(f => { if ((f.t + ' ' + f.d).includes(q)) hits.push({ t: f.t, d: f.d, u: f.f, e: f.emoji }); });
-    box.innerHTML = hits.length ? hits.slice(0, 8).map(h => `<a class="row" href="${h.u}" target="_blank" rel="noopener"
-        data-open="s" data-t="${h.t}" data-d="${h.d}">
+    if (norm('قوانين الرياضيات الجبر الهندسة المثلثات فيثاغورس').includes(norm(q)))
+      hits.unshift({ t: 'قوانين الرياضيات', d: 'صفحة القوانين بالحروف العربي', u: '#laws', e: '📐', inApp: 1 });
+    box.innerHTML = hits.length ? hits.slice(0, 8).map(h => `<a class="row" href="${h.u}"${h.inApp ? '' : ' target="_blank" rel="noopener"'}
+        ${h.inApp ? '' : 'data-open="s"'} data-t="${h.t}" data-d="${h.d}">
         <div class="row-ico" style="--c1:#5b8cff;--c2:#3ddc97">${h.e}</div>
         <div class="row-body"><h4>${h.t}</h4><p>${h.d}</p></div><span class="row-go">افتح</span></a>`).join('')
       : '<p class="empty">مفيش حاجة بالاسم ده</p>';
@@ -189,5 +257,5 @@
   }
 
   /* ---------- boot ---------- */
-  renderBooks(); renderRecent(); route();
+  renderBooks(); renderLaws(); renderRecent(); route();
 })();
