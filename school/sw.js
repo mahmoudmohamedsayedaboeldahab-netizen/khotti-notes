@@ -1,4 +1,4 @@
-const V = 'school-v1';
+const V = 'school-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/app.css', './assets/fonts/cairo.css',
@@ -16,7 +16,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('school-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
