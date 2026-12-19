@@ -36,15 +36,24 @@ function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DP
 addEventListener('resize',size);
 
 const LANES=[-1,0,1];
-let lane=1,objs=[],speed=0.42,score=0,run=false,last=0,dist=0,shake=0;
+let lane=1,objs=[],speed=0.42,score=0,run=false,last=0,dist=0,shake=0,spawnT=1.2;
 const best=()=>+(localStorage.getItem('runner.best')||0);
 document.getElementById('best').textContent=best();
 
-function reset(){objs=[];lane=1;speed=0.42;score=0;dist=0;run=true;shake=0;document.getElementById('score').textContent='0';}
+function reset(){objs=[];lane=1;speed=0.42;score=0;dist=0;run=true;shake=0;spawnT=1.2;document.getElementById('score').textContent='0';}
+let spawnT=0.9;
 function spawn(){
-  if(Math.random()<0.055){
-    const l=LANES[Math.floor(Math.random()*3)];
-    objs.push({lane:l,t:0,kind:Math.random()<0.22?'coin':'block'});
+  // اختار حارة عشوائية بس اسيب دايمًا حارة فاضية
+  const free=Math.floor(Math.random()*3);
+  const lanes=[0,1,2].filter(l=>l!==free);
+  const count=Math.random()<0.35?2:1;
+  for(let i=0;i<count;i++){
+    const l=lanes.splice(Math.floor(Math.random()*lanes.length),1)[0];
+    objs.push({lane:l,t:0,kind:'block'});
+  }
+  // عملة في حارة فاضية أحيانًا
+  if(Math.random()<0.55){
+    objs.push({lane:free,t:0,kind:'coin'});
   }
 }
 function move(dir){if(!run)return;lane=Math.max(0,Math.min(2,lane+dir));}
@@ -77,7 +86,7 @@ function drawRoad(){
   ctx.fillStyle='rgba(255,255,255,.35)';
   for(let i=0;i<26;i++){const x=(i*97)%W,y=(i*53)%(hor-20)+8;ctx.fillRect(x,y,1.6,1.6);}
   // road
-  const g2=ctx.createLinearGradient(0,hor,0,H);g2.addColorStop(0,'#1b2b45');g2.addColorStop(1,'#24374f');
+  const g2=ctx.createLinearGradient(0,hor,0,H);g2.addColorStop(0,'#24395a');g2.addColorStop(1,'#33506f');
   ctx.beginPath();ctx.moveTo(W/2-W*0.06,hor);ctx.lineTo(W/2+W*0.06,hor);ctx.lineTo(W+W*0.35,H);ctx.lineTo(-W*0.35,H);
   ctx.closePath();ctx.fillStyle=g2;ctx.fill();
   // edges
@@ -138,7 +147,8 @@ function loop(ts){
     speed=Math.min(1.5,speed+dt*0.035);
     score+=dt*10*speed;
     document.getElementById('score').textContent=Math.floor(score);
-    spawn();
+    spawnT-=dt;
+    if(spawnT<=0){spawn();spawnT=Math.max(0.62,1.15-speed*0.35);}
     for(const o of objs){
       o.t+=dt*speed*0.9;
       if(o.t>0.9&&o.t<1.02&&o.lane===lane&&!o.hit){
