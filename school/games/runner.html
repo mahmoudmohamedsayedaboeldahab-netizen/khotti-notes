@@ -40,12 +40,12 @@ let lane=1,objs=[],speed=0.42,score=0,run=false,last=0,dist=0,shake=0,spawnT=1.2
 const best=()=>+(localStorage.getItem('runner.best')||0);
 document.getElementById('best').textContent=best();
 
-function reset(){objs=[];lane=1;speed=0.42;score=0;dist=0;run=true;shake=0;spawnT=1.2;document.getElementById('score').textContent='0';}
+function reset(){objs=[];lane=1;speed=0.42;score=0;dist=0;run=true;shake=0;spawnT=2.2;document.getElementById('score').textContent='0';}
 function spawn(){
   // اختار حارة عشوائية بس اسيب دايمًا حارة فاضية
   const free=Math.floor(Math.random()*3);
   const lanes=[0,1,2].filter(l=>l!==free);
-  const count=Math.random()<0.35?2:1;
+  const count=Math.random()<0.18?2:1;
   for(let i=0;i<count;i++){
     const l=lanes.splice(Math.floor(Math.random()*lanes.length),1)[0];
     objs.push({lane:l,t:0,kind:'block'});
