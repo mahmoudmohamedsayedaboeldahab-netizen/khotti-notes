@@ -1,4 +1,4 @@
-const V = 'school-v6';
+const V = 'school-v7';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/app.css', './assets/fonts/cairo.css',
