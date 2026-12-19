@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تحدي الحساب</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#0a0f1e,#101a33);color:#eef3ff;
+font-family:'Cairo',system-ui,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px}
+header a{color:#9fb0d0;text-decoration:none;font-size:20px}
+header h1{font-size:15px;margin:0;flex:1;font-weight:800}
+.hud{font-size:12px;font-weight:700;color:#9fb0d0}.hud b{color:#3ddc97}
+#wrap{max-width:460px;margin:0 auto;padding:8px 16px 24px}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3ddc97,#2aa6ff);transition:width .3s linear}
+.q{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:20px;
+padding:26px 16px;text-align:center;font-size:34px;font-weight:800;letter-spacing:1px;margin-bottom:16px;direction:ltr}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{padding:18px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+color:#eef3ff;font-family:inherit;font-size:20px;font-weight:800;cursor:pointer;transition:.15s}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:rgba(61,220,151,.25);border-color:#3ddc97}
+.opt.no{background:rgba(255,107,107,.22);border-color:#ff6b6b}
+.msg{text-align:center;font-size:13px;color:#9fb0d0;min-height:22px;margin-top:14px}
+#over{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,20,.88);z-index:9;text-align:center;padding:24px}
+#over.show{display:grid}
+#over h2{margin:0 0 8px}
+#over button{font-family:inherit;font-weight:800;font-size:14px;padding:12px 26px;border-radius:14px;border:none;
+background:linear-gradient(135deg,#3ddc97,#2aa6ff);color:#04121c;cursor:pointer;margin-top:14px}
+</style></head><body>
+<header><a href="../index.html#games">›</a><h1>تحدي الحساب</h1>
+ <div class="hud">النقط <b id="score">0</b> • أحسن <b id="best">0</b></div></header>
+<div id="wrap">
+  <div class="bar"><i id="timebar"></i></div>
+  <div class="q" id="q">٣ + ٤</div>
+  <div class="opts" id="opts"></div>
+  <p class="msg" id="msg">٦٠ ثانية • جاوب صح بأسرع ما تقدر</p>
+</div>
+<div id="over"><div><h2>خلص الوقت ⏱️</h2><p id="ovtxt" style="color:#9fb0d0;font-size:13px"></p>
+<button id="again">العب تاني</button></div></div>
+<script>
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const optsEl=document.getElementById('opts');
+let score=0,left=60,timer=null,cur=null,locked=false;
+const best=()=>+(localStorage.getItem('math.best')||0);
+document.getElementById('best').textContent=ar(best());
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function makeQ(){
+  const lvl=Math.min(4,Math.floor(score/60));
+  const ops=['+','-','×'];
+  if(score>40)ops.push('÷');
+  const op=ops[rnd(0,ops.length-1)];
+  let a,b,ans;
+  if(op==='+'){a=rnd(2,9+lvl*9);b=rnd(2,9+lvl*9);ans=a+b;}
+  if(op==='-'){a=rnd(6,20+lvl*12);b=rnd(2,a-1);ans=a-b;}
+  if(op==='×'){a=rnd(2,6+lvl*3);b=rnd(2,9+lvl*3);ans=a*b;}
+  if(op==='÷'){b=rnd(2,9);ans=rnd(2,9+lvl*3);a=b*ans;}
+  const set=new Set([ans]);
+  while(set.size<4){const d=ans+rnd(-9,9);if(d>=0)set.add(d);}
+  const all=[...set].sort(()=>Math.random()-.5);
+  cur={text:a+' '+op+' '+b,ans:ans};
+  document.getElementById('q').textContent=cur.text+' = ؟';
+  optsEl.innerHTML='';
+  all.forEach(v=>{
+    const btn=document.createElement('button');
+    btn.className='opt';btn.textContent=ar(v);
+    btn.onclick=()=>answer(v,btn);
+    optsEl.appendChild(btn);
+  });
+  locked=false;
+}
+function answer(v,btn){
+  if(locked||left<=0)return;locked=true;
+  if(v===cur.ans){
+    btn.classList.add('ok');score+=10;
+    document.getElementById('msg').textContent=['برافو 👏','صح 💪','كده تمام ✅','عاش 🎯'][rnd(0,3)];
+    document.getElementById('score').textContent=ar(score);
+    setTimeout(makeQ,220);
+  }else{
+    btn.classList.add('no');score=Math.max(0,score-5);
+    document.getElementById('score').textContent=ar(score);
+    document.getElementById('msg').textContent='الإجابة الصح: '+ar(cur.ans);
+    [...optsEl.children].forEach(b=>{if(b.textContent===ar(cur.ans))b.classList.add('ok');});
+    setTimeout(makeQ,800);
+  }
+}
+function start(){
+  score=0;left=60;document.getElementById('score').textContent='0';
+  document.getElementById('over').classList.remove('show');
+  document.getElementById('msg').textContent='٦٠ ثانية • جاوب صح بأسرع ما تقدر';
+  makeQ();
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    left-=0.1;
+    document.getElementById('timebar').style.width=Math.max(0,left/60*100)+'%';
+    if(left<=0){
+      clearInterval(timer);
+      const b=Math.max(best(),score);localStorage.setItem('math.best',b);
+      document.getElementById('best').textContent=ar(b);
+      document.getElementById('ovtxt').textContent='جبت '+ar(score)+' نقطة';
+      document.getElementById('over').classList.add('show');
+    }
+  },100);
+}
+document.getElementById('again').onclick=start;
+start();
+</script></body></html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكعبات</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#0a0f1e,#101a33);color:#eef3ff;
+font-family:'Cairo',system-ui,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding:0 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px}
+header a{color:#9fb0d0;text-decoration:none;font-size:20px}
+header h1{font-size:15px;margin:0;flex:1;font-weight:800}
+.hud{font-size:12px;font-weight:700;color:#9fb0d0}.hud b{color:#3ddc97}
+#game{max-width:440px;margin:0 auto;padding:0 14px 20px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:8px;aspect-ratio:1}
+.cell{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.05);transition:.15s}
+.cell.f{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.cell.hint{outline:2px solid rgba(61,220,151,.8);outline-offset:-2px}
+#tray{display:flex;justify-content:space-around;gap:8px;margin:16px 0 10px;min-height:96px}
+.piece{display:grid;gap:3px;padding:8px;border-radius:14px;background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:.15s;align-content:center}
+.piece.sel{border-color:#3ddc97;background:rgba(61,220,151,.12);transform:translateY(-3px)}
+.pb{border-radius:5px;width:16px;height:16px}
+.msg{text-align:center;font-size:12.5px;color:#8b99b8;min-height:20px}
+#over{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,20,.85);z-index:9;text-align:center;padding:24px}
+#over.show{display:grid}
+button{font-family:inherit;font-weight:800;font-size:14px;padding:12px 26px;border-radius:14px;border:none;
+background:linear-gradient(135deg,#3ddc97,#2aa6ff);color:#04121c;cursor:pointer}
+</style></head><body>
+<header><a href="../index.html#games">›</a><h1>مكعبات</h1>
+  <div class="hud">النقط <b id="score">0</b> • أحسن <b id="best">0</b></div></header>
+<div id="game">
+  <div id="board"></div>
+  <div id="tray"></div>
+  <p class="msg" id="msg">اختار قطعة، وبعدين دوس على مكان فاضي.</p>
+</div>
+<div id="over"><div><h2>مفيش مكان 🧩</h2><p id="ovtxt" style="color:#9fb0d0;font-size:13px"></p><button id="again">من الأول</button></div></div>
+<script>
+const N=8, boardEl=document.getElementById('board'), trayEl=document.getElementById('tray');
+const COLORS=['#ff6b6b','#5b8cff','#3ddc97','#ffb020','#a78bfa','#2aa6ff'];
+const SHAPES=[
+  [[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[0,1],[0,2],[0,3]],
+  [[0,0],[1,0]],[[0,0],[1,0],[2,0]],[[0,0],[1,0],[2,0],[3,0]],
+  [[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],
+  [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],
+  [[0,0],[0,1],[1,1]],[[0,1],[1,0],[1,1]],[[0,0],[1,0],[1,1]],[[1,0],[1,1],[0,1]],
+  [[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,1],[1,0],[2,0]],
+  [[0,0],[0,1],[0,2],[1,1]],[[0,1],[1,0],[1,1],[1,2]]
+];
+let grid=Array.from({length:N},()=>Array(N).fill(null));
+let pieces=[],sel=-1,score=0;
+const best=()=>+(localStorage.getItem('blocks.best')||0);
+document.getElementById('best').textContent=best();
+
+function newPieces(){
+  pieces=[0,1,2].map(()=>{
+    const sh=SHAPES[Math.floor(Math.random()*SHAPES.length)];
+    return {sh,color:COLORS[Math.floor(Math.random()*COLORS.length)]};
+  });
+}
+function drawBoard(){
+  boardEl.innerHTML='';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const d=document.createElement('div');
+    d.className='cell'+(grid[r][c]?' f':'');
+    if(grid[r][c]){d.style.background=grid[r][c];}
+    d.dataset.r=r;d.dataset.c=c;
+    d.onclick=()=>place(r,c);
+    boardEl.appendChild(d);
+  }
+}
+function drawTray(){
+  trayEl.innerHTML='';
+  pieces.forEach((p,i)=>{
+    const el=document.createElement('div');
+    el.className='piece'+(sel===i?' sel':'');
+    const maxR=Math.max(...p.sh.map(s=>s[0]))+1, maxC=Math.max(...p.sh.map(s=>s[1]))+1;
+    el.style.gridTemplateColumns=`repeat(${maxC},16px)`;
+    el.style.gridTemplateRows=`repeat(${maxR},16px)`;
+    const set=new Set(p.sh.map(s=>s[0]+','+s[1]));
+    for(let r=0;r<maxR;r++)for(let c=0;c<maxC;c++){
+      const b=document.createElement('div');b.className='pb';
+      if(set.has(r+','+c)){b.style.background=p.color;b.style.boxShadow='inset 0 -2px 0 rgba(0,0,0,.25)';}
+      else b.style.background='transparent';
+      el.appendChild(b);
+    }
+    el.onclick=()=>{sel=(sel===i?-1:i);drawTray();hint();};
+    trayEl.appendChild(el);
+  });
+}
+function fits(sh,r0,c0){
+  return sh.every(([r,c])=>r0+r<N&&c0+c<N&&!grid[r0+r][c0+c]);
+}
+function hint(){
+  const cells=[...boardEl.children];
+  cells.forEach(x=>x.classList.remove('hint'));
+  if(sel<0)return;
+  const sh=pieces[sel].sh;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(fits(sh,r,c)) cells[r*N+c].classList.add('hint');
+}
+function place(r,c){
+  if(sel<0){document.getElementById('msg').textContent='اختار قطعة من تحت الأول.';return;}
+  const p=pieces[sel];
+  if(!fits(p.sh,r,c)){document.getElementById('msg').textContent='المكان ده مش فاضي.';return;}
+  p.sh.forEach(([rr,cc])=>grid[r+rr][c+cc]=p.color);
+  pieces.splice(sel,1);sel=-1;
+  score+=8;let lines=0;
+  for(let i=0;i<N;i++){
+    if(grid[i].every(Boolean)){grid[i].fill(null);lines++;}
+  }
+  for(let j=0;j<N;j++){
+    let full=true;for(let i=0;i<N;i++)if(!grid[i][j])full=false;
+    if(full){for(let i=0;i<N;i++)grid[i][j]=null;lines++;}
+  }
+  if(lines){score+=lines*40;document.getElementById('msg').textContent=`مسحت ${lines} خط! +${lines*40}`;}
+  else document.getElementById('msg').textContent='تمام 👌';
+  document.getElementById('score').textContent=score;
+  if(!pieces.length)newPieces();
+  drawBoard();drawTray();checkOver();
+}
+function checkOver(){
+  const any=pieces.some(p=>{
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(p.sh,r,c))return true;
+    return false;
+  });
+  if(!any){
+    const b=Math.max(best(),score);localStorage.setItem('blocks.best',b);
+    document.getElementById('best').textContent=b;
+    document.getElementById('ovtxt').textContent='جبت '+score+' نقطة';
+    document.getElementById('over').classList.add('show');
+  }
+}
+document.getElementById('again').onclick=()=>{
+  grid=Array.from({length:N},()=>Array(N).fill(null));score=0;sel=-1;
+  document.getElementById('score').textContent='0';
+  document.getElementById('over').classList.remove('show');
+  newPieces();drawBoard();drawTray();
+};
+newPieces();drawBoard();drawTray();
+</script></body></html>

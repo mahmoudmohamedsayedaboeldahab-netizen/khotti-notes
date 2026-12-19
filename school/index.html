@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="description" content="بوابة أولى ثانوي: كتب الوزارة، ملخصات ومراجعات، مواقع مفيدة، وألعاب تشتغل من غير نت.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>بوابة أولى ثانوي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="stylesheet" href="assets/fonts/cairo.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🎓</div>
+    <div class="brand-txt">
+      <h1>بوابة أولى ثانوي</h1>
+      <p>الترم الأول • ٢٠٢٦ / ٢٠٢٧</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="تغيير الوضع">🌙</button>
+    <button class="icon-btn" id="installBtn" aria-label="تثبيت التطبيق" hidden>⬇️</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- الرئيسية -->
+  <section class="view is-active" id="view-home">
+    <div class="hero card">
+      <div class="hero-in">
+        <span class="pill" id="greetPill">أهلاً</span>
+        <h2 id="greetTitle">جاهز للمذاكرة؟</h2>
+        <p id="greetSub">كل حاجة محتاجها للسنة الأولى في مكان واحد: كتب الوزارة، ملخصات، وألعاب ترتاح بيها.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#books">افتح الكتب</a>
+          <a class="btn btn-ghost" href="#games">هات لعبة</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b id="stSubjects">0</b><span>مادة</span></div>
+        <div class="stat"><b id="stBooks">0</b><span>كتاب</span></div>
+        <div class="stat"><b id="stFiles">0</b><span>ملف</span></div>
+        <div class="stat"><b id="stGames">0</b><span>لعبة</span></div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="homeSearch" class="search" type="search" placeholder="دوّر على مادة أو كتاب أو ملخص…" autocomplete="off">
+    </div>
+    <div id="homeSearchResults" class="list"></div>
+
+    <div class="grid-2">
+      <a class="tile card" href="#books">
+        <div class="tile-ico" style="--c1:#5b8cff;--c2:#3ddc97">📚</div>
+        <div><h3>كتب الوزارة</h3><p>كل المواد، نسخة الوزارة PDF</p></div>
+      </a>
+      <a class="tile card" href="#pdfs">
+        <div class="tile-ico" style="--c1:#ff8a3d;--c2:#ff4d8d">📝</div>
+        <div><h3>ملخصات ومراجعات</h3><p>ملفات جاهزة تفتح أوفلاين</p></div>
+      </a>
+      <a class="tile card" href="#links">
+        <div class="tile-ico" style="--c1:#a78bfa;--c2:#5b8cff">🔗</div>
+        <div><h3>مواقع مهمة</h3><p>يوتيوب وتيك توك وغيرهم</p></div>
+      </a>
+      <a class="tile card" href="#games">
+        <div class="tile-ico" style="--c1:#3ddc97;--c2:#5b8cff">🎮</div>
+        <div><h3>ألعاب أوفلاين</h3><p>تشتغل من غير نت خالص</p></div>
+      </a>
+    </div>
+
+    <div class="card pomo" id="pomoCard">
+      <div class="card-head">
+        <h3>مذاكرة مركّزة</h3>
+        <span class="chip" id="pomoMode">٢٥ دقيقة</span>
+      </div>
+      <div class="pomo-body">
+        <div class="ring" id="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-txt" id="pomoTime">25:00</div>
+        </div>
+        <div class="pomo-ctl">
+          <button class="btn btn-primary" id="pomoStart">ابدأ</button>
+          <button class="btn btn-ghost" id="pomoReset">تصفير</button>
+          <p class="hint" id="pomoHint">٢٥ دقيقة مذاكرة وبعدها ٥ راحة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>آخر اللي فتحته</h3><button class="link-btn" id="clearRecent">مسح</button></div>
+      <div id="recentList" class="list"></div>
+    </div>
+
+    <div class="card tip">
+      <div class="card-head"><h3>نصيحة اليوم</h3></div>
+      <p id="tipText">اقرا الدرس ١٠ دقايق، وبعدها اقفل الكتاب واكتب اللي فهمته من غير ما تبص. اللي هتنساه ده بالظبط اللي محتاج ترجعله.</p>
+    </div>
+  </section>
+
+  <!-- الكتب -->
+  <section class="view" id="view-books">
+    <div class="sec-head">
+      <h2>كتب الوزارة</h2>
+      <p>نسخة PDF من موقع الوزارة الرسمي • الترم الأول</p>
+    </div>
+    <input id="bookSearch" class="search" type="search" placeholder="دوّر على مادة…" autocomplete="off">
+    <div class="chips" id="bookChips"></div>
+    <div class="list" id="bookList"></div>
+    <p class="foot-note">الملفات دي متاحة على موقع الوزارة (elearnningcontent) وبتفتح بالنت. حجم بعض الكتب كبير، فسيبها تفتح براحتها.</p>
+  </section>
+
+  <!-- الملخصات -->
+  <section class="view" id="view-pdfs">
+    <div class="sec-head">
+      <h2>ملخصات ومراجعات</h2>
+      <p>ملفات محفوظة جوه التطبيق • تفتح من غير نت</p>
+    </div>
+    <div class="list" id="pdfLocal"></div>
+
+    <div class="sec-head sub">
+      <h2>ملخصات سريعة عملتها لك</h2>
+      <p>قوانين وقواعد في ورق قليل</p>
+    </div>
+    <div class="list" id="pdfMade"></div>
+
+    <div class="sec-head sub">
+      <h2>ملازم ومراجعات من النت</h2>
+      <p>مواقع بتجمع كتب ومراجعات (بتفتح بالنت)</p>
+    </div>
+    <div class="list" id="pdfWeb"></div>
+  </section>
+
+  <!-- المواقع -->
+  <section class="view" id="view-links">
+    <div class="sec-head">
+      <h2>مواقع بتفتحها بضغطة</h2>
+      <p>دي محتاجة نت. لو الشبكة قافلاها، هتلاقي رسالة من المتصفح.</p>
+    </div>
+    <div class="links" id="linkGrid"></div>
+  </section>
+
+  <!-- الألعاب -->
+  <section class="view" id="view-games">
+    <div class="sec-head">
+      <h2>ألعاب من غير نت</h2>
+      <p>شغالة جوه التطبيق أوفلاين، مفيش تحميل ولا حساب.</p>
+    </div>
+    <div class="games" id="gameGrid"></div>
+
+    <div class="sec-head sub">
+      <h2>ألعاب من النت</h2>
+      <p>مواقع ألعاب بتفتح في المتصفح (محتاجة نت، وممكن الشبكة تقفلها).</p>
+    </div>
+    <div class="games" id="gameWeb"></div>
+  </section>
+
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#home" class="tab is-active" data-view="home"><span>🏠</span><b>الرئيسية</b></a>
+  <a href="#books" class="tab" data-view="books"><span>📚</span><b>الكتب</b></a>
+  <a href="#pdfs" class="tab" data-view="pdfs"><span>📝</span><b>الملخصات</b></a>
+  <a href="#links" class="tab" data-view="links"><span>🔗</span><b>المواقع</b></a>
+  <a href="#games" class="tab" data-view="games"><span>🎮</span><b>الألعاب</b></a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
