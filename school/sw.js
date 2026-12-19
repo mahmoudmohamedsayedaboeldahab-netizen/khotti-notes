@@ -1,4 +1,4 @@
-const V = 'school-v2';
+const V = 'school-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/app.css', './assets/fonts/cairo.css',
@@ -6,7 +6,7 @@ const SHELL = [
   './assets/fonts/cairo-600-arabic.woff2', './assets/fonts/cairo-600-latin.woff2',
   './assets/fonts/cairo-800-arabic.woff2', './assets/fonts/cairo-800-latin.woff2',
   './assets/js/data.js', './assets/js/app.js',
-  './assets/img/icon-192.png', './assets/img/icon-512.png',
+  './assets/img/icon-192.png', './assets/img/icon-512.png', './assets/img/icon-180.png', './assets/img/icon-maskable-512.png', './favicon-32.png',
   './games/runner.html', './games/blocks.html', './games/2048.html',
   './games/snake.html', './games/math.html', './games/memory.html'
 ];

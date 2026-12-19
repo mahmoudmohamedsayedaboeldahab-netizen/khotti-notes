@@ -13,13 +13,6 @@ const SUBJECTS = [
       {t:'كتاب اللغة الإنجليزية', f:'English_1sec_t1.pdf', s:'5 م.ب'},
       {t:'English as a Second Language', f:'English_second_language_secondary1.pdf', s:'3.8 م.ب'}
     ]},
-  { id:'fr', name:'اللغة الفرنسية', emoji:'🇫🇷', c1:'#2aa6ff', c2:'#a78bfa', tag:'فرنساوي',
-    books:[
-      {t:'اللغة الفرنسية (لغة أولى)', f:'Premiere_langue_francaise_Sec1_Tr1.pdf.pdf', s:'14 م.ب'},
-      {t:'قصة الفرنساوي', f:'Premiere_langue_francaise_STORY_Sec1_Tr1.pdf', s:'9.8 م.ب'},
-      {t:'كتاب التدريبات', f:'Premiere_langue_francaise_WB_Sec1_Tr1.pdf', s:'3.1 م.ب'},
-      {t:'الفرنسية (لغة تانية)', f:'Une_deuxieme_langue_francaise_Sec1_Tr1.pdf', s:'23 م.ب'}
-    ]},
   { id:'math', name:'الرياضيات', emoji:'➗', c1:'#a78bfa', c2:'#5b8cff', tag:'رياضة',
     books:[
       {t:'الرياضيات (عربي)', f:'Mathematics_AR_Tr1_Secondary.pdf', s:'25 م.ب'},
@@ -43,12 +36,6 @@ const SUBJECTS = [
     ]},
   { id:'islam', name:'التربية الدينية الإسلامية', emoji:'🕌', c1:'#2bb673', c2:'#0d7a52', tag:'دين',
     books:[{t:'التربية الدينية الإسلامية (الترمين)', f:'deen_islamy_1sec_t1_t2.pdf', s:'95 م.ب'}]},
-  { id:'christ', name:'التربية الدينية المسيحية', emoji:'✝️', c1:'#c9a227', c2:'#8a6d1f', tag:'دين',
-    books:[{t:'التربية الدينية المسيحية', f:'Christian_1sec_t1.pdf', s:'31 م.ب'}]},
-  { id:'de', name:'اللغة الألمانية', emoji:'🇩🇪', c1:'#f0c419', c2:'#b8860b', tag:'ألماني',
-    books:[{t:'Deutsch', f:'Deutschl_anguage_Sec1_Tr1.pdf', s:'12 م.ب'}]},
-  { id:'es', name:'اللغة الإسبانية', emoji:'🇪🇸', c1:'#e8503a', c2:'#a8301f', tag:'إسباني',
-    books:[{t:'Español', f:'Espanol_language_Sec1_Tr1.pdf', s:'6.1 م.ب'}]},
   { id:'it', name:'اللغة الإيطالية', emoji:'🇮🇹', c1:'#2bb673', c2:'#c0392b', tag:'إيطالي',
     books:[{t:'Italiano', f:'Italiano_language_Sec1_Tr1.pdf', s:'28 م.ب'}]}
 ];
@@ -60,7 +47,7 @@ const PDF_LOCAL = [
 
 /* ملخصات عملتها له */
 const PDF_MADE = [
-  {t:'قوانين الرياضيات الأساسية', d:'الجبر والهندسة والمثلثات في ورقتين', f:'files/summary-math.pdf', s:'PDF', emoji:'➗', c1:'#a78bfa', c2:'#5b8cff'},
+  {t:'قوانين الرياضيات الأساسية', d:'الجبر والهندسة والمثلثات والقوانين بالحروف العربي', f:'files/summary-math.pdf', s:'PDF', emoji:'➗', c1:'#a78bfa', c2:'#5b8cff'},
   {t:'النحو: أساسيات الإعراب', d:'المرفوعات والمنصوبات وكان وإن', f:'files/summary-arabic.pdf', s:'PDF', emoji:'📖', c1:'#ff8a3d', c2:'#ff4d8d'},
   {t:'قواعد الإنجليزي المهمة', d:'الأزمنة وحروف الجر والكلمات الشاذة', f:'files/summary-english.pdf', s:'PDF', emoji:'🔤', c1:'#5b8cff', c2:'#3ddc97'},
   {t:'وحدات ورموز العلوم', d:'القياس والرموز والتحويلات', f:'files/summary-science.pdf', s:'PDF', emoji:'⚗️', c1:'#3ddc97', c2:'#12b981'},
