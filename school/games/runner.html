@@ -41,7 +41,6 @@ const best=()=>+(localStorage.getItem('runner.best')||0);
 document.getElementById('best').textContent=best();
 
 function reset(){objs=[];lane=1;speed=0.42;score=0;dist=0;run=true;shake=0;spawnT=1.2;document.getElementById('score').textContent='0';}
-let spawnT=0.9;
 function spawn(){
   // اختار حارة عشوائية بس اسيب دايمًا حارة فاضية
   const free=Math.floor(Math.random()*3);
